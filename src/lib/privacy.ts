@@ -23,7 +23,7 @@ type Translated<T> = T extends 'p' | 'ul'
     : { [K in keyof T]: Translated<T[K]> }
 
 export const PRIVACY_META = {
-  lastUpdatedIso: '2026-12-24',
+  lastUpdatedIso: '2026-12-25',
   canonical: 'https://pulsediagnostics.regncreative.com/privacy',
   contactEmail: 'support@regncreative.com',
   contactWebsite: 'https://pulsediagnostics.regncreative.com',
@@ -265,6 +265,37 @@ const ENGLISH = [
       {
         type: 'p',
         text: 'This capability is used exclusively to provide diagnostic and monitoring features.',
+      },
+    ],
+  },
+  {
+    title: 'This Website',
+    blocks: [
+      {
+        type: 'p',
+        text: 'This section is about the website pulsediagnostics.regncreative.com, not about the application. What is described here belongs to the website only. The application has no such counting and sends us nothing.',
+      },
+      {
+        type: 'p',
+        text: 'The website uses Vercel Web Analytics to count visits and Vercel Speed Insights to measure how fast its pages load. Both send their data to Vercel, the company that hosts the website. The data stored with a visit includes:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'The page that was opened, and when',
+          'The website you came from',
+          'Country, region and city',
+          'Operating system, browser and type of device',
+          'Speed of the network and loading times of the page',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Vercel Web Analytics does not use cookies. Both services tell visitors apart by a code that is computed from the request of the browser and changes every day. According to Vercel, the data is not tied to your identity or IP address.',
+      },
+      {
+        type: 'p',
+        text: 'If you choose a language on this website, only your browser remembers it.',
       },
     ],
   },
@@ -530,6 +561,37 @@ const TURKISH: Translated<typeof ENGLISH> = [
       {
         type: 'p',
         text: 'Bu özellik yalnızca tanılama ve izleme işlevlerini sunmak için kullanılır.',
+      },
+    ],
+  },
+  {
+    title: 'Bu Web Sitesi',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Bu bölüm uygulamayla değil, pulsediagnostics.regncreative.com web sitesiyle ilgilidir. Burada anlatılanlar yalnızca web sitesine aittir. Uygulamada böyle bir sayım yoktur ve uygulama bize hiçbir şey göndermez.',
+      },
+      {
+        type: 'p',
+        text: 'Web sitesi, ziyaretleri saymak için Vercel Web Analytics, sayfaların ne kadar hızlı açıldığını ölçmek için Vercel Speed Insights kullanır. İkisi de verilerini web sitesini barındıran Vercel şirketine gönderir. Bir ziyaretle birlikte saklanan veriler arasında şunlar vardır:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Hangi sayfanın ne zaman açıldığı',
+          'Hangi web sitesinden geldiğiniz',
+          'Ülke, bölge ve şehir',
+          'İşletim sistemi, tarayıcı ve cihaz türü',
+          'Ağın hızı ve sayfanın yüklenme süreleri',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Vercel Web Analytics çerez kullanmaz. İki hizmet de ziyaretçileri, tarayıcının isteğinden hesaplanan ve her gün değişen bir kodla birbirinden ayırır. Vercel’in açıklamasına göre veriler kimliğinizle veya IP adresinizle ilişkilendirilmez.',
+      },
+      {
+        type: 'p',
+        text: 'Bu web sitesinde bir dil seçerseniz bunu yalnızca tarayıcınız hatırlar.',
       },
     ],
   },

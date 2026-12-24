@@ -240,7 +240,7 @@ const en = {
       },
       {
         q: 'Does it upload data?',
-        a: 'No. There is no cloud, no telemetry, and no analytics. Data never leaves the machine unless you export a local report.',
+        a: 'No. The Pulse app has no cloud, no telemetry, and no analytics. Data never leaves the machine unless you export a local report. This website counts its visits, as the Privacy page explains.',
       },
       {
         q: 'Does it require an account?',
@@ -616,7 +616,7 @@ const tr: Dict = {
       },
       {
         q: 'Verilerimi bir yere yüklüyor mu?',
-        a: 'Hayır. Bulut, telemetri ve kullanım istatistiği yok. Siz bir raporu dışa aktarmadıkça veriler bilgisayardan çıkmaz.',
+        a: 'Hayır. Pulse uygulamasında bulut, telemetri ve kullanım istatistiği yok. Siz bir raporu dışa aktarmadıkça veriler bilgisayardan çıkmaz. Bu web sitesi ise ziyaretlerini sayar, ayrıntısı Gizlilik sayfasında.',
       },
       {
         q: 'Hesap gerektiriyor mu?',
