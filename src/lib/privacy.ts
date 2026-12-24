@@ -10,8 +10,8 @@ export type PrivacySection = {
 
 export const PRIVACY_META = {
   title: 'Privacy Policy',
-  lastUpdated: 'August 3, 2026',
-  lastUpdatedIso: '2026-08-03',
+  lastUpdated: 'December 24, 2026',
+  lastUpdatedIso: '2026-12-24',
   subtitle:
     'How Pulse Diagnostics accesses system information, what stays on your device, and what never leaves your PC.',
   canonical: 'https://pulsediagnostics.regncreative.com/privacy',
@@ -59,7 +59,7 @@ const RAW: Array<{ title: string; blocks: PrivacyBlock[] }> = [
           'Storage devices',
           'Motherboard and BIOS information',
           'Installed hardware',
-          'Running Windows services',
+          'Running apps, processes and Windows services, and how much of the PC they use',
           'Performance counters',
           'System uptime',
           'Device configuration information',
@@ -86,6 +86,39 @@ const RAW: Array<{ title: string; blocks: PrivacyBlock[] }> = [
       {
         type: 'p',
         text: 'Unless you explicitly export information yourself, all accessed data remains on your computer.',
+      },
+    ],
+  },
+  {
+    title: 'History on This PC',
+    blocks: [
+      {
+        type: 'p',
+        text: 'From version 1.7, Pulse Diagnostics keeps a short history, so that it can show what was going on when a problem happened. A background service records once a minute, also while the Pulse window is closed:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'How much of the processor, memory, disk, network and graphics card was in use',
+          'The file names of the apps that used the most, such as chrome.exe, and how much they used',
+          'Which Windows account an app ran under, so that your apps are shown only to you',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'It never records window titles, the names or paths of your files, command lines, websites, network addresses, or anything you type.',
+      },
+      {
+        type: 'p',
+        text: 'The history stays on your PC. It is never sent anywhere, and everything older than 7 days is deleted automatically.',
+      },
+      {
+        type: 'p',
+        text: 'Everyone who uses the PC can see the totals and the apps that belong to Windows. Your own apps are named only to you; other users see their sum. The file itself can be opened only by the Pulse service, Windows and administrators of the PC.',
+      },
+      {
+        type: 'p',
+        text: 'The history is on by default, and Pulse tells you about it once. In Settings, under Privacy and history, you can see its size, turn it off and delete it at any time. Uninstalling Pulse deletes it too. With the Microsoft Store version, delete it in Settings before you uninstall, because the Store does not remove it.',
       },
     ],
   },
@@ -171,6 +204,14 @@ const RAW: Array<{ title: string; blocks: PrivacyBlock[] }> = [
       {
         type: 'p',
         text: "Exported reports are created only when initiated by the user and remain under the user's control.",
+      },
+      {
+        type: 'p',
+        text: 'Pulse writes log files about its own work, to help find faults in it. They stay on the computer and are deleted after 14 days.',
+      },
+      {
+        type: 'p',
+        text: 'The history of the last 7 days is described under “History on This PC”.',
       },
     ],
   },
