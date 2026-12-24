@@ -295,6 +295,10 @@ const ENGLISH = [
       },
       {
         type: 'p',
+        text: 'Some badges on the site load from the servers of Product Hunt, Trendshift, Upstar and Microsoft; these companies can see your IP address when they send the badge.',
+      },
+      {
+        type: 'p',
         text: 'If you choose a language on this website, only your browser remembers it.',
       },
     ],
@@ -588,6 +592,10 @@ const TURKISH: Translated<typeof ENGLISH> = [
       {
         type: 'p',
         text: 'Vercel Web Analytics çerez kullanmaz. İki hizmet de ziyaretçileri, tarayıcının isteğinden hesaplanan ve her gün değişen bir kodla birbirinden ayırır. Vercel’in açıklamasına göre veriler kimliğinizle veya IP adresinizle ilişkilendirilmez.',
+      },
+      {
+        type: 'p',
+        text: 'Sitedeki bazı rozetler Product Hunt, Trendshift, Upstar ve Microsoft sunucularından yüklenir; bu şirketler rozeti gönderirken IP adresinizi görebilir.',
       },
       {
         type: 'p',
