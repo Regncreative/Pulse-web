@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Check, Link2, Shield } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -240,12 +240,18 @@ export function PrivacyPolicy() {
                         <dt className="font-mono-pulse text-[10px] tracking-[0.14em] text-[var(--fg-dim)] uppercase">
                           {words.website}
                         </dt>
-                        <dd className="mt-2">
+                        <dd className="mt-2 [overflow-wrap:anywhere]">
                           <a
                             href={PRIVACY_META.contactWebsite}
                             className="text-[15px] font-medium text-[var(--accent)] underline-offset-4 hover:underline"
                           >
-                            {PRIVACY_META.contactWebsite}
+                            {/* On a phone the address breaks before a dot. */}
+                            {PRIVACY_META.contactWebsite.split('.').map((part, index) => (
+                              <Fragment key={part}>
+                                {index > 0 ? <wbr /> : null}
+                                {index > 0 ? `.${part}` : part}
+                              </Fragment>
+                            ))}
                           </a>
                         </dd>
                       </div>
@@ -253,7 +259,7 @@ export function PrivacyPolicy() {
                         <dt className="font-mono-pulse text-[10px] tracking-[0.14em] text-[var(--fg-dim)] uppercase">
                           {words.email}
                         </dt>
-                        <dd className="mt-2">
+                        <dd className="mt-2 [overflow-wrap:anywhere]">
                           <a
                             href={`mailto:${PRIVACY_META.contactEmail}`}
                             className="text-[15px] font-medium text-[var(--accent)] underline-offset-4 hover:underline"
