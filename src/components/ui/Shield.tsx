@@ -27,7 +27,9 @@ export function Shield({ label, value, tone, icon }: ShieldItem) {
       title={`${label}: ${value}`}
     >
       <span className="inline-flex items-center gap-1 bg-[#555] px-2">
-        {icon ? <span className="inline-flex size-3 items-center justify-center">{icon}</span> : null}
+        {icon ? (
+          <span className="inline-flex size-3 items-center justify-center">{icon}</span>
+        ) : null}
         {label}
       </span>
       <span className={cn('inline-flex items-center px-2', TONES[tone])}>{value}</span>

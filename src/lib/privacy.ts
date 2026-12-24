@@ -1,6 +1,4 @@
-export type PrivacyBlock =
-  | { type: 'p'; text: string }
-  | { type: 'ul'; items: string[] }
+export type PrivacyBlock = { type: 'p'; text: string } | { type: 'ul'; items: string[] }
 
 export type PrivacySection = {
   id: string

@@ -17,9 +17,9 @@ export function PrivacyPolicy() {
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   useEffect(() => {
-    const nodes = PRIVACY_SECTIONS.map((section) =>
-      document.getElementById(section.id),
-    ).filter((node): node is HTMLElement => Boolean(node))
+    const nodes = PRIVACY_SECTIONS.map((section) => document.getElementById(section.id)).filter(
+      (node): node is HTMLElement => Boolean(node),
+    )
 
     if (nodes.length === 0) return
 
@@ -94,13 +94,13 @@ export function PrivacyPolicy() {
               <Shield className="size-3.5 text-[var(--accent)]" aria-hidden />
               Legal · Pulse Diagnostics
             </div>
-            <h1 className="text-balance text-[clamp(2.75rem,7vw,4.5rem)] font-semibold tracking-tight text-[var(--fg)]">
+            <h1 className="text-[clamp(2.75rem,7vw,4.5rem)] font-semibold tracking-tight text-balance text-[var(--fg)]">
               {PRIVACY_META.title}
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[var(--fg-dim)] sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-[var(--fg-dim)] sm:text-lg">
               {PRIVACY_META.subtitle}
             </p>
-            <p className="mt-6 font-mono-pulse text-[12px] tracking-wide text-[var(--accent)] uppercase">
+            <p className="font-mono-pulse mt-6 text-[12px] tracking-wide text-[var(--accent)] uppercase">
               Last updated · {PRIVACY_META.lastUpdated}
             </p>
           </motion.div>
@@ -114,7 +114,7 @@ export function PrivacyPolicy() {
               aria-label="Privacy policy table of contents"
               className="rounded-2xl border border-[var(--line)] bg-[var(--surface)]/70 p-4 shadow-[var(--shadow-md)] backdrop-blur-xl"
             >
-              <p className="mb-3 px-2 font-mono-pulse text-[10px] tracking-[0.16em] text-[var(--fg-dim)] uppercase">
+              <p className="font-mono-pulse mb-3 px-2 text-[10px] tracking-[0.16em] text-[var(--fg-dim)] uppercase">
                 On this page
               </p>
               <ol className="max-h-[min(70vh,560px)] space-y-0.5 overflow-y-auto pr-1">
@@ -134,7 +134,7 @@ export function PrivacyPolicy() {
                       >
                         <span
                           className={cn(
-                            'mt-0.5 font-mono-pulse text-[10px]',
+                            'font-mono-pulse mt-0.5 text-[10px]',
                             active ? 'text-[var(--accent)]' : 'text-white/25',
                           )}
                         >
@@ -161,7 +161,7 @@ export function PrivacyPolicy() {
                 className="scroll-mt-28 rounded-3xl border border-[var(--line)] bg-[var(--surface)]/75 p-6 shadow-[var(--shadow-md)] backdrop-blur-xl sm:p-8"
               >
                 <div className="mb-5 flex items-start justify-between gap-3">
-                  <h2 className="text-balance text-2xl font-semibold tracking-tight text-[var(--fg)] sm:text-[1.7rem]">
+                  <h2 className="text-2xl font-semibold tracking-tight text-balance text-[var(--fg)] sm:text-[1.7rem]">
                     {section.title}
                   </h2>
                   <button
@@ -188,7 +188,7 @@ export function PrivacyPolicy() {
                       return (
                         <p
                           key={`${section.id}-p-${blockIndex}`}
-                          className="text-pretty text-[15px] leading-[1.75] text-[var(--fg-dim)] sm:text-base"
+                          className="text-[15px] leading-[1.75] text-pretty text-[var(--fg-dim)] sm:text-base"
                         >
                           {block.text}
                         </p>

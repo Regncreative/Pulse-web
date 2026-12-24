@@ -47,12 +47,12 @@ export function Section({
               </p>
             ) : null}
             {title ? (
-              <h2 className="text-balance text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
+              <h2 className="text-3xl font-semibold tracking-tight text-balance text-[var(--foreground)] sm:text-4xl">
                 {title}
               </h2>
             ) : null}
             {description ? (
-              <p className="mt-4 text-pretty text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+              <p className="mt-4 text-base leading-relaxed text-pretty text-[var(--muted)] sm:text-lg">
                 {description}
               </p>
             ) : null}

@@ -281,7 +281,8 @@ const en = {
       },
       {
         title: 'Pulse in Turkish',
-        description: 'Same as Windows, English or Türkçe. Change it in Settings, it applies at once.',
+        description:
+          'Same as Windows, English or Türkçe. Change it in Settings, it applies at once.',
       },
     ],
     previousTitle: 'New in 1.6',
@@ -311,23 +312,19 @@ const en = {
     earlierItems: [
       {
         title: 'Every GPU',
-        description:
-          'Integrated and dedicated GPUs side by side, each with its load and memory.',
+        description: 'Integrated and dedicated GPUs side by side, each with its load and memory.',
       },
       {
         title: 'GPU load like Task Manager',
-        description:
-          'Worked out the same way as Task Manager, so the numbers match.',
+        description: 'Worked out the same way as Task Manager, so the numbers match.',
       },
       {
         title: 'Hide events you expect',
-        description:
-          'Take a known event type out of the Timeline. Reports still keep every event.',
+        description: 'Take a known event type out of the Timeline. Reports still keep every event.',
       },
       {
         title: 'Quieter notifications',
-        description:
-          'A critical event of a type you hid no longer pops up on your desktop.',
+        description: 'A critical event of a type you hid no longer pops up on your desktop.',
       },
     ],
   },
@@ -418,7 +415,8 @@ const tr: Dict = {
       },
       diagnostics: {
         title: 'Tanılama',
-        description: 'Pulse’un kendisi çalışıyor mu: bir olayın Windows’tan pencereye kadarki yolu.',
+        description:
+          'Pulse’un kendisi çalışıyor mu: bir olayın Windows’tan pencereye kadarki yolu.',
       },
       assistant: {
         title: 'Asistan',
@@ -533,7 +531,8 @@ const tr: Dict = {
     sourcePrefix: 'Kaynak ve kurulum',
     comingSoon: 'Önerilen kurulum Microsoft Store — kaynak ve sürüm notları GitHub’da.',
     signingPolicy: 'Kod imzalama politikası',
-    signing: 'Ücretsiz kod imzalama SignPath.io, sertifika SignPath Foundation tarafından sağlanır.',
+    signing:
+      'Ücretsiz kod imzalama SignPath.io, sertifika SignPath Foundation tarafından sağlanır.',
   },
   faq: {
     eyebrow: 'SSS',
@@ -634,8 +633,7 @@ const tr: Dict = {
       },
       {
         title: 'Zaman çizelgesinde adıyla',
-        description:
-          '“Application Crashed” yerine “Discord Crashed”; hata ve dosyayla birlikte.',
+        description: '“Application Crashed” yerine “Discord Crashed”; hata ve dosyayla birlikte.',
       },
       {
         title: 'Çökme geçmişi raporu',
@@ -647,13 +645,11 @@ const tr: Dict = {
     earlierItems: [
       {
         title: 'Tüm GPU’lar',
-        description:
-          'Dahili ve harici GPU yan yana; her birinin yükü ve belleğiyle.',
+        description: 'Dahili ve harici GPU yan yana; her birinin yükü ve belleğiyle.',
       },
       {
         title: 'Görev Yöneticisi gibi GPU yükü',
-        description:
-          'Görev Yöneticisi ile aynı yöntemle hesaplanır, sayılar örtüşür.',
+        description: 'Görev Yöneticisi ile aynı yöntemle hesaplanır, sayılar örtüşür.',
       },
       {
         title: 'Beklenen olayları gizleyin',
@@ -662,8 +658,7 @@ const tr: Dict = {
       },
       {
         title: 'Daha sakin bildirimler',
-        description:
-          'Gizlediğiniz türden kritik bir olay artık masaüstünde bildirim göstermez.',
+        description: 'Gizlediğiniz türden kritik bir olay artık masaüstünde bildirim göstermez.',
       },
     ],
   },

@@ -31,9 +31,7 @@ export async function fetchLatestRelease(): Promise<LatestRelease> {
     }
 
     const version = (data.tag_name ?? SITE.versionFallback).replace(/^v/, '')
-    const url =
-      data.html_url ??
-      `${SITE.github}/releases/tag/v${version}`
+    const url = data.html_url ?? `${SITE.github}/releases/tag/v${version}`
 
     const setupAsset = data.assets?.find(
       (asset) =>

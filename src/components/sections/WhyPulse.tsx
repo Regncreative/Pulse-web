@@ -49,7 +49,7 @@ function CompareColumn({
         'rounded-3xl p-6 ring-1 sm:p-8',
         good
           ? 'bg-[var(--accent-soft)] ring-[var(--accent-ring)]'
-          : 'bg-[var(--surface)] ring-[var(--border)] shadow-[var(--shadow-sm)]',
+          : 'bg-[var(--surface)] shadow-[var(--shadow-sm)] ring-[var(--border)]',
       )}
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -73,7 +73,11 @@ function CompareColumn({
                 good ? 'bg-emerald-500/15 text-emerald-700' : 'bg-rose-500/10 text-rose-600',
               )}
             >
-              {good ? <Check className="size-3.5" aria-hidden /> : <X className="size-3.5" aria-hidden />}
+              {good ? (
+                <Check className="size-3.5" aria-hidden />
+              ) : (
+                <X className="size-3.5" aria-hidden />
+              )}
             </span>
             <span className="text-sm font-medium text-[var(--foreground)]">{item}</span>
           </motion.li>

@@ -10,10 +10,7 @@ type MicrosoftStoreBadgeProps = {
   className?: string
 }
 
-export function MicrosoftStoreBadge({
-  size = 'large',
-  className,
-}: MicrosoftStoreBadgeProps) {
+export function MicrosoftStoreBadge({ size = 'large', className }: MicrosoftStoreBadgeProps) {
   const { lang } = useLang()
   // Badge supports "tr", not "tr-tr". React also assigns .language as a property
   // (skipping attributeChangedCallback), so we must setAttribute explicitly.

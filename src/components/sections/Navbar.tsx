@@ -45,7 +45,9 @@ export function Navbar() {
         <Container className="flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
             <PulseLogo />
-            <span className="text-[15px] font-semibold tracking-tight text-[var(--fg)]">{SITE.name}</span>
+            <span className="text-[15px] font-semibold tracking-tight text-[var(--fg)]">
+              {SITE.name}
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
