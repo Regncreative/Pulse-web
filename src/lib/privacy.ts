@@ -1,19 +1,29 @@
-export type PrivacyBlock =
-  | { type: 'p'; text: string }
-  | { type: 'ul'; items: string[] }
+import type { Lang } from '@/lib/i18n'
 
-export type PrivacySection = {
+type PrivacyBlock = { type: 'p'; text: string } | { type: 'ul'; items: readonly string[] }
+
+type PrivacyDraft = { title: string; blocks: readonly PrivacyBlock[] }
+
+export type PrivacySection = PrivacyDraft & {
+  /** From the English title, so that a link to a section works in both languages. */
   id: string
-  title: string
-  blocks: PrivacyBlock[]
 }
 
+export type PrivacyPolicyText = {
+  title: string
+  subtitle: string
+  sections: PrivacySection[]
+}
+
+/** The same sections, blocks and lists in another language: a missing one is a type error. */
+type Translated<T> = T extends 'p' | 'ul'
+  ? T
+  : T extends string
+    ? string
+    : { [K in keyof T]: Translated<T[K]> }
+
 export const PRIVACY_META = {
-  title: 'Privacy Policy',
-  lastUpdated: 'December 24, 2026',
-  lastUpdatedIso: '2026-12-24',
-  subtitle:
-    'How Pulse Diagnostics accesses system information, what stays on your device, and what never leaves your PC.',
+  lastUpdatedIso: '2026-12-25',
   canonical: 'https://pulsediagnostics.regncreative.com/privacy',
   contactEmail: 'support@regncreative.com',
   contactWebsite: 'https://pulsediagnostics.regncreative.com',
@@ -26,7 +36,7 @@ function slugify(title: string) {
     .replace(/(^-|-$)/g, '')
 }
 
-const RAW: Array<{ title: string; blocks: PrivacyBlock[] }> = [
+const ENGLISH = [
   {
     title: 'Introduction',
     blocks: [
@@ -259,6 +269,41 @@ const RAW: Array<{ title: string; blocks: PrivacyBlock[] }> = [
     ],
   },
   {
+    title: 'This Website',
+    blocks: [
+      {
+        type: 'p',
+        text: 'This section is about the website pulsediagnostics.regncreative.com, not about the application. What is described here belongs to the website only. The application has no such counting and sends us nothing.',
+      },
+      {
+        type: 'p',
+        text: 'The website uses Vercel Web Analytics to count visits and Vercel Speed Insights to measure how fast its pages load. Both send their data to Vercel, the company that hosts the website. The data stored with a visit includes:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'The page that was opened, and when',
+          'The website you came from',
+          'Country, region and city',
+          'Operating system, browser and type of device',
+          'Speed of the network and loading times of the page',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Vercel Web Analytics does not use cookies. Both services tell visitors apart by a code that is computed from the request of the browser and changes every day. According to Vercel, the data is not tied to your identity or IP address.',
+      },
+      {
+        type: 'p',
+        text: 'Some badges on the site load from the servers of Product Hunt, Trendshift, Upstar and Microsoft; these companies can see your IP address when they send the badge.',
+      },
+      {
+        type: 'p',
+        text: 'If you choose a language on this website, only your browser remembers it.',
+      },
+    ],
+  },
+  {
     title: "Children's Privacy",
     blocks: [
       {
@@ -289,10 +334,322 @@ const RAW: Array<{ title: string; blocks: PrivacyBlock[] }> = [
       },
     ],
   },
+] as const satisfies readonly PrivacyDraft[]
+
+const TURKISH: Translated<typeof ENGLISH> = [
+  {
+    title: 'Giriş',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics (“Pulse”, “Uygulama”, “biz”, “bizim” veya “bizi”) uygulamasını kullandığınız için teşekkür ederiz.',
+      },
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics; kullanıcıların sistem sağlığını izlemesine, Windows olay günlüklerini incelemesine, donanım bilgilerini çözümlemesine ve Windows sorunlarını teşhis etmesine yardımcı olan, doğrudan Windows için yazılmış bir masaüstü uygulamasıdır. Kullanıcıların gizliliğini korumaya ve uygulamanın sistem bilgilerine nasıl eriştiği ve onları nasıl kullandığı konusunda açık olmaya kararlıyız.',
+      },
+    ],
+  },
+  {
+    title: 'Eriştiğimiz Bilgiler',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics, tanılama özelliklerini sunmak için Windows’un sağladığı bilgilere erişebilir. Bunlar arasında şunlar vardır:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Windows olay günlükleri',
+          'İşletim sistemi sürümü ve derlemesi',
+          'Bilgisayar adı',
+          'İşlemci bilgileri',
+          'Ekran kartı bilgileri',
+          'Bellek bilgileri',
+          'Depolama aygıtları',
+          'Anakart ve BIOS bilgileri',
+          'Yüklü donanım',
+          'Çalışan uygulamalar, işlemler ve Windows hizmetleri ve bunların bilgisayarı ne kadar kullandığı',
+          'Performans sayaçları',
+          'Sistemin çalışma süresi',
+          'Aygıt yapılandırma bilgileri',
+          'Donanım envanteri',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Bu bilgilere yalnızca tanılama, izleme ve sorun giderme özelliklerini sunmak için erişilir.',
+      },
+    ],
+  },
+  {
+    title: 'Yerel İşleme',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Tüm tanılama işlemleri cihazınızda, yerel olarak yapılır.',
+      },
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics; Windows olay günlüklerini, donanım bilgilerini veya tanılama verilerini sunucularımıza yüklemez.',
+      },
+      {
+        type: 'p',
+        text: 'Siz bilgileri kendiniz dışa aktarmadığınız sürece, erişilen tüm veriler bilgisayarınızda kalır.',
+      },
+    ],
+  },
+  {
+    title: 'Bu Bilgisayardaki Geçmiş',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics, 1.7 sürümünden itibaren kısa bir geçmiş tutar; böylece bir sorun çıktığında o sırada neler olduğunu gösterebilir. Bir arka plan hizmeti, Pulse penceresi kapalıyken de dakikada bir şunları kaydeder:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'İşlemcinin, belleğin, diskin, ağın ve ekran kartının ne kadarının kullanıldığı',
+          'En çok kullanan uygulamaların chrome.exe gibi dosya adları ve ne kadar kullandıkları',
+          'Bir uygulamanın hangi Windows hesabıyla çalıştığı; böylece uygulamalarınız yalnızca size gösterilir',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Pencere başlıklarını, dosyalarınızın adlarını veya yollarını, komut satırlarını, web sitelerini, ağ adreslerini ve yazdıklarınızı asla kaydetmez.',
+      },
+      {
+        type: 'p',
+        text: 'Geçmiş bilgisayarınızda kalır. Asla hiçbir yere gönderilmez ve 7 günden eski olan her şey kendiliğinden silinir.',
+      },
+      {
+        type: 'p',
+        text: 'Bilgisayarı kullanan herkes toplamları ve Windows’a ait uygulamaları görebilir. Kendi uygulamalarınızın adları yalnızca size gösterilir; diğer kullanıcılar bunların toplamını görür. Dosyanın kendisini yalnızca Pulse hizmeti, Windows ve bilgisayarın yöneticileri açabilir.',
+      },
+      {
+        type: 'p',
+        text: 'Geçmiş varsayılan olarak açıktır ve Pulse bunu size bir kez bildirir. Ayarlar’daki “Gizlilik ve geçmiş” bölümünde istediğiniz zaman geçmişin boyutunu görebilir, geçmişi kapatabilir ve silebilirsiniz. Pulse’ı kaldırmak da geçmişi siler. Microsoft Store sürümünde ise geçmişi, Pulse’ı kaldırmadan önce Ayarlar’dan silin, çünkü Store onu silmez.',
+      },
+    ],
+  },
+  {
+    title: 'Kişisel Bilgiler',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics kullanıcı hesabı gerektirmez.',
+      },
+      {
+        type: 'p',
+        text: 'Uygulama şunları toplamaz ve saklamaz:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Ad',
+          'E-posta adresi',
+          'Telefon numarası',
+          'Ödeme bilgileri',
+          'Kişiler',
+          'Fotoğraflar',
+          'Mesajlar',
+          'Tarayıcı geçmişi',
+          'Kesin konum',
+          'Reklam kimlikleri',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'İnternet Bağlantısı',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics internete yalnızca isteğe bağlı özellikler için erişebilir. Bunlar arasında şunlar vardır:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Uygulama güncellemelerini denetleme',
+          'Resmî belgeleri açma',
+          'Kullanıcının istediği bağlantıları açma',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Tanılama bilgileri bu işlemlerin parçası olarak asla iletilmez.',
+      },
+    ],
+  },
+  {
+    title: 'Veri Paylaşımı',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics kullanıcı bilgilerini satmaz, kiralamaz veya paylaşmaz.',
+      },
+      {
+        type: 'p',
+        text: 'Uygulamada şunlar yoktur:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Reklam yazılım paketleri (SDK)',
+          'Analitik yazılım paketleri (SDK)',
+          'Kullanıcı takibi',
+          'Davranış profili çıkarma',
+          'Üçüncü taraf pazarlama araçları',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Verilerin Saklanması',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Uygulama ayarları kullanıcının bilgisayarında yerel olarak saklanır.',
+      },
+      {
+        type: 'p',
+        text: 'Dışa aktarılan raporlar yalnızca kullanıcı başlattığında oluşturulur ve kullanıcının denetiminde kalır.',
+      },
+      {
+        type: 'p',
+        text: 'Pulse, kendi hatalarının bulunmasına yardımcı olmak için kendi çalışması hakkında günlük dosyaları yazar. Bunlar bilgisayarda kalır ve 14 gün sonra silinir.',
+      },
+      {
+        type: 'p',
+        text: 'Son 7 günün geçmişi “Bu Bilgisayardaki Geçmiş” bölümünde anlatılır.',
+      },
+    ],
+  },
+  {
+    title: 'Güvenlik',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics, tanılama bilgilerini almak için Windows’un kendi API’lerini ve güvenlik mekanizmalarını kullanır.',
+      },
+      {
+        type: 'p',
+        text: 'Uygulama, özelliklerini sunmak için gereken en az izni kullanır.',
+      },
+      {
+        type: 'p',
+        text: 'Sistem ayarlarını değiştirmez, rastgele kod çalıştırmaz ve tanılamayla ilgisi olmayan bilgilere erişmez.',
+      },
+    ],
+  },
+  {
+    title: 'Üçüncü Taraf Bileşenler',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics, Windows sistem API’lerine ve geçerli olduğu yerlerde açık kaynaklı yazılım bileşenlerine dayanır.',
+      },
+      {
+        type: 'p',
+        text: 'Her üçüncü taraf bileşen kendi lisansına tabidir.',
+      },
+    ],
+  },
+  {
+    title: 'Microsoft Store Sürümü',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Microsoft Store sürümü; Windows olay günlüklerine erişmek, donanım bilgilerini almak ve sistem olaylarını Windows’un kendi API’leriyle izlemek için Windows’un runFullTrust özelliğini kullanır.',
+      },
+      {
+        type: 'p',
+        text: 'Bu özellik yalnızca tanılama ve izleme işlevlerini sunmak için kullanılır.',
+      },
+    ],
+  },
+  {
+    title: 'Bu Web Sitesi',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Bu bölüm uygulamayla değil, pulsediagnostics.regncreative.com web sitesiyle ilgilidir. Burada anlatılanlar yalnızca web sitesine aittir. Uygulamada böyle bir sayım yoktur ve uygulama bize hiçbir şey göndermez.',
+      },
+      {
+        type: 'p',
+        text: 'Web sitesi, ziyaretleri saymak için Vercel Web Analytics, sayfaların ne kadar hızlı açıldığını ölçmek için Vercel Speed Insights kullanır. İkisi de verilerini web sitesini barındıran Vercel şirketine gönderir. Bir ziyaretle birlikte saklanan veriler arasında şunlar vardır:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Hangi sayfanın ne zaman açıldığı',
+          'Hangi web sitesinden geldiğiniz',
+          'Ülke, bölge ve şehir',
+          'İşletim sistemi, tarayıcı ve cihaz türü',
+          'Ağın hızı ve sayfanın yüklenme süreleri',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Vercel Web Analytics çerez kullanmaz. İki hizmet de ziyaretçileri, tarayıcının isteğinden hesaplanan ve her gün değişen bir kodla birbirinden ayırır. Vercel’in açıklamasına göre veriler kimliğinizle veya IP adresinizle ilişkilendirilmez.',
+      },
+      {
+        type: 'p',
+        text: 'Sitedeki bazı rozetler Product Hunt, Trendshift, Upstar ve Microsoft sunucularından yüklenir; bu şirketler rozeti gönderirken IP adresinizi görebilir.',
+      },
+      {
+        type: 'p',
+        text: 'Bu web sitesinde bir dil seçerseniz bunu yalnızca tarayıcınız hatırlar.',
+      },
+    ],
+  },
+  {
+    title: 'Çocukların Gizliliği',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Pulse Diagnostics 13 yaşından küçük çocuklara yönelik değildir ve çocuklardan bilerek kişisel bilgi toplamaz.',
+      },
+    ],
+  },
+  {
+    title: 'Bu Gizlilik Politikasındaki Değişiklikler',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Bu Gizlilik Politikasını zaman zaman güncelleyebiliriz.',
+      },
+      {
+        type: 'p',
+        text: 'Tüm değişiklikler, güncellenen yürürlük tarihiyle birlikte bu sayfada yayımlanır.',
+      },
+    ],
+  },
+  {
+    title: 'İletişim',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Bu Gizlilik Politikası veya Pulse Diagnostics hakkında sorularınız varsa lütfen bizimle iletişime geçin.',
+      },
+    ],
+  },
 ]
 
-export const PRIVACY_SECTIONS: PrivacySection[] = RAW.map((section) => ({
-  id: slugify(section.title),
-  title: section.title,
-  blocks: section.blocks,
-}))
+const withIds = (sections: readonly PrivacyDraft[]): PrivacySection[] =>
+  sections.map((section, index) => ({ ...section, id: slugify(ENGLISH[index].title) }))
+
+export const PRIVACY: Record<Lang, PrivacyPolicyText> = {
+  en: {
+    title: 'Privacy Policy',
+    subtitle:
+      'How Pulse Diagnostics accesses system information, what stays on your device, and what never leaves your PC.',
+    sections: withIds(ENGLISH),
+  },
+  tr: {
+    title: 'Gizlilik Politikası',
+    subtitle:
+      'Pulse Diagnostics uygulamasının sistem bilgilerine nasıl eriştiği, cihazınızda nelerin kaldığı ve bilgisayarınızdan nelerin asla çıkmadığı.',
+    sections: withIds(TURKISH),
+  },
+}

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { SITE } from '@/lib/constants'
+import { PRIVACY_META } from '@/lib/privacy'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -11,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE.url}/privacy`,
-      lastModified: new Date('2026-08-03'),
+      lastModified: new Date(PRIVACY_META.lastUpdatedIso),
       changeFrequency: 'monthly',
       priority: 0.5,
     },

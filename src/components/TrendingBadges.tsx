@@ -47,7 +47,12 @@ export function TrendingBadges({ className = '' }: { className?: string }) {
         className="rounded transition hover:opacity-90"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={UPSTAR_BADGE} alt="Regncreative/Pulse on Upstar" height={20} className="h-5 w-auto" />
+        <img
+          src={UPSTAR_BADGE}
+          alt="Regncreative/Pulse on Upstar"
+          height={20}
+          className="h-5 w-auto"
+        />
       </a>
       <p className="text-xs text-[var(--fg-dim)]">{t.hero.featured}</p>
     </div>

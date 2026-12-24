@@ -30,7 +30,7 @@ export function Translate() {
               <p className="font-mono-pulse text-[10px] tracking-[0.14em] text-[var(--err)] uppercase">
                 {t.translate.badLabel}
               </p>
-              <p className="mt-2 font-mono-pulse text-[13px] leading-relaxed text-[var(--fg-dim)]">
+              <p className="font-mono-pulse mt-2 text-[13px] leading-relaxed text-[var(--fg-dim)]">
                 {row.bad}
               </p>
             </div>

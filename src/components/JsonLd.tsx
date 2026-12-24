@@ -1,12 +1,6 @@
 import { SITE } from '@/lib/constants'
 
-export function JsonLd({
-  version,
-  downloadUrl,
-}: {
-  version: string
-  downloadUrl: string
-}) {
+export function JsonLd({ version, downloadUrl }: { version: string; downloadUrl: string }) {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -30,9 +24,6 @@ export function JsonLd({
   }
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
   )
 }

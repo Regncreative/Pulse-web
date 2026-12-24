@@ -1,4 +1,7 @@
+'use client'
+
 import type { ReactNode } from 'react'
+import { useLang } from '@/lib/i18n'
 import { cn } from '@/lib/cn'
 
 type ShieldTone = 'blue' | 'navy' | 'green' | 'lime' | 'cyan' | 'orange' | 'amber'
@@ -27,7 +30,9 @@ export function Shield({ label, value, tone, icon }: ShieldItem) {
       title={`${label}: ${value}`}
     >
       <span className="inline-flex items-center gap-1 bg-[#555] px-2">
-        {icon ? <span className="inline-flex size-3 items-center justify-center">{icon}</span> : null}
+        {icon ? (
+          <span className="inline-flex size-3 items-center justify-center">{icon}</span>
+        ) : null}
         {label}
       </span>
       <span className={cn('inline-flex items-center px-2', TONES[tone])}>{value}</span>
@@ -35,12 +40,20 @@ export function Shield({ label, value, tone, icon }: ShieldItem) {
   )
 }
 
-export function ShieldRow({ items, className }: { items: ShieldItem[]; className?: string }) {
+export function ShieldRow({
+  items,
+  label,
+  className,
+}: {
+  items: ShieldItem[]
+  label: string
+  className?: string
+}) {
   return (
     <div
       className={cn('flex flex-wrap items-center justify-center gap-2', className)}
       role="list"
-      aria-label="Project status"
+      aria-label={label}
     >
       {items.map((item) => (
         <span key={`${item.label}-${item.value}`} role="listitem">
@@ -69,14 +82,15 @@ function CppIcon() {
 }
 
 export function PulseShields({ version, className }: { version: string; className?: string }) {
+  const { shields } = useLang().t
   const items: ShieldItem[] = [
-    { label: 'platform', value: 'Windows 10/11', tone: 'blue' },
-    { label: 'release', value: `v${version}`, tone: 'orange' },
-    { label: 'UI', value: 'Flutter', tone: 'navy', icon: <FlutterIcon /> },
-    { label: 'service', value: 'C++ 20', tone: 'navy', icon: <CppIcon /> },
-    { label: 'license', value: 'MIT', tone: 'lime' },
-    { label: 'privacy', value: 'local-first', tone: 'cyan' },
+    { label: shields.platform, value: 'Windows 10/11', tone: 'blue' },
+    { label: shields.release, value: `v${version}`, tone: 'orange' },
+    { label: shields.interface, value: 'Flutter', tone: 'navy', icon: <FlutterIcon /> },
+    { label: shields.service, value: 'C++ 20', tone: 'navy', icon: <CppIcon /> },
+    { label: shields.license, value: 'MIT', tone: 'lime' },
+    { label: shields.privacy, value: shields.localFirst, tone: 'cyan' },
   ]
 
-  return <ShieldRow items={items} className={className} />
+  return <ShieldRow items={items} label={shields.label} className={className} />
 }

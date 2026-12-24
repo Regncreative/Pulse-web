@@ -1,25 +1,39 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Check, Link2, Shield } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { PulseLogo } from '@/components/icons/PulseLogo'
 import { Footer } from '@/components/sections/Footer'
 import { Container } from '@/components/ui/Container'
-import { PRIVACY_META, PRIVACY_SECTIONS } from '@/lib/privacy'
+import { LanguageSwitch } from '@/components/ui/LanguageSwitch'
+import { PRIVACY, PRIVACY_META } from '@/lib/privacy'
 import { SITE } from '@/lib/constants'
+import { useLang, type Lang } from '@/lib/i18n'
 import { cn } from '@/lib/cn'
+
+/** The same in both languages. */
+const SECTION_IDS = PRIVACY.en.sections.map((section) => section.id)
+
+const formatDate = (iso: string, lang: Lang) =>
+  new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-US', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(iso))
 
 export function PrivacyPolicy() {
   const reduceMotion = useReducedMotion()
-  const [activeId, setActiveId] = useState(PRIVACY_SECTIONS[0]?.id ?? '')
+  const { lang, t } = useLang()
+  const words = t.privacyPage
+  const policy = PRIVACY[lang]
+  const [activeId, setActiveId] = useState(SECTION_IDS[0])
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   useEffect(() => {
-    const nodes = PRIVACY_SECTIONS.map((section) =>
-      document.getElementById(section.id),
-    ).filter((node): node is HTMLElement => Boolean(node))
+    const nodes = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (node): node is HTMLElement => Boolean(node),
+    )
 
     if (nodes.length === 0) return
 
@@ -60,22 +74,26 @@ export function PrivacyPolicy() {
         href="#privacy-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-[var(--accent)] focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
-        Skip to privacy policy content
+        {words.skip}
       </a>
 
       <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg-elevated)]/75 backdrop-blur-xl">
         <Container className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
+          <Link href="/" className="flex items-center gap-2.5" aria-label={t.nav.home}>
             <PulseLogo />
             <span className="text-[15px] font-semibold tracking-tight">{SITE.name}</span>
           </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--fg-dim)] transition-colors hover:bg-white/[0.04] hover:text-[var(--fg)]"
-          >
-            <ArrowLeft className="size-4" aria-hidden />
-            Back to home
-          </Link>
+          <div className="flex items-center gap-1 sm:gap-2">
+            <Link
+              href="/"
+              aria-label={words.back}
+              className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--fg-dim)] transition-colors hover:bg-white/[0.04] hover:text-[var(--fg)]"
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+              <span className="hidden sm:inline">{words.back}</span>
+            </Link>
+            <LanguageSwitch />
+          </div>
         </Container>
       </header>
 
@@ -92,16 +110,16 @@ export function PrivacyPolicy() {
           >
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.03] px-3 py-1.5 text-[12px] font-medium text-[var(--fg-dim)] backdrop-blur-md">
               <Shield className="size-3.5 text-[var(--accent)]" aria-hidden />
-              Legal · Pulse Diagnostics
+              {words.legal} · {SITE.name}
             </div>
-            <h1 className="text-balance text-[clamp(2.75rem,7vw,4.5rem)] font-semibold tracking-tight text-[var(--fg)]">
-              {PRIVACY_META.title}
+            <h1 className="text-[clamp(2.75rem,7vw,4.5rem)] font-semibold tracking-tight text-balance text-[var(--fg)]">
+              {policy.title}
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[var(--fg-dim)] sm:text-lg">
-              {PRIVACY_META.subtitle}
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-[var(--fg-dim)] sm:text-lg">
+              {policy.subtitle}
             </p>
-            <p className="mt-6 font-mono-pulse text-[12px] tracking-wide text-[var(--accent)] uppercase">
-              Last updated · {PRIVACY_META.lastUpdated}
+            <p className="font-mono-pulse mt-6 text-[12px] tracking-wide text-[var(--accent)] uppercase">
+              {words.updated} · {formatDate(PRIVACY_META.lastUpdatedIso, lang)}
             </p>
           </motion.div>
         </Container>
@@ -111,14 +129,14 @@ export function PrivacyPolicy() {
         <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <nav
-              aria-label="Privacy policy table of contents"
+              aria-label={words.contents}
               className="rounded-2xl border border-[var(--line)] bg-[var(--surface)]/70 p-4 shadow-[var(--shadow-md)] backdrop-blur-xl"
             >
-              <p className="mb-3 px-2 font-mono-pulse text-[10px] tracking-[0.16em] text-[var(--fg-dim)] uppercase">
-                On this page
+              <p className="font-mono-pulse mb-3 px-2 text-[10px] tracking-[0.16em] text-[var(--fg-dim)] uppercase">
+                {words.onThisPage}
               </p>
               <ol className="max-h-[min(70vh,560px)] space-y-0.5 overflow-y-auto pr-1">
-                {PRIVACY_SECTIONS.map((section, index) => {
+                {policy.sections.map((section, index) => {
                   const active = activeId === section.id
                   return (
                     <li key={section.id}>
@@ -134,7 +152,7 @@ export function PrivacyPolicy() {
                       >
                         <span
                           className={cn(
-                            'mt-0.5 font-mono-pulse text-[10px]',
+                            'font-mono-pulse mt-0.5 text-[10px]',
                             active ? 'text-[var(--accent)]' : 'text-white/25',
                           )}
                         >
@@ -150,7 +168,7 @@ export function PrivacyPolicy() {
           </aside>
 
           <div id="privacy-content" className="min-w-0 space-y-5">
-            {PRIVACY_SECTIONS.map((section, index) => (
+            {policy.sections.map((section, index) => (
               <motion.article
                 key={section.id}
                 id={section.id}
@@ -161,7 +179,7 @@ export function PrivacyPolicy() {
                 className="scroll-mt-28 rounded-3xl border border-[var(--line)] bg-[var(--surface)]/75 p-6 shadow-[var(--shadow-md)] backdrop-blur-xl sm:p-8"
               >
                 <div className="mb-5 flex items-start justify-between gap-3">
-                  <h2 className="text-balance text-2xl font-semibold tracking-tight text-[var(--fg)] sm:text-[1.7rem]">
+                  <h2 className="text-2xl font-semibold tracking-tight text-balance text-[var(--fg)] sm:text-[1.7rem]">
                     {section.title}
                   </h2>
                   <button
@@ -170,8 +188,8 @@ export function PrivacyPolicy() {
                     className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-white/[0.03] text-[var(--fg-dim)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                     aria-label={
                       copiedId === section.id
-                        ? `Copied link to ${section.title}`
-                        : `Copy link to ${section.title}`
+                        ? `${words.copiedLink} ${section.title}`
+                        : `${words.copyLink} ${section.title}`
                     }
                   >
                     {copiedId === section.id ? (
@@ -188,7 +206,7 @@ export function PrivacyPolicy() {
                       return (
                         <p
                           key={`${section.id}-p-${blockIndex}`}
-                          className="text-pretty text-[15px] leading-[1.75] text-[var(--fg-dim)] sm:text-base"
+                          className="text-[15px] leading-[1.75] text-pretty text-[var(--fg-dim)] sm:text-base"
                         >
                           {block.text}
                         </p>
@@ -220,22 +238,28 @@ export function PrivacyPolicy() {
                     <dl className="mt-2 grid gap-3 sm:grid-cols-2">
                       <div className="rounded-2xl border border-[var(--line)] bg-white/[0.02] p-4">
                         <dt className="font-mono-pulse text-[10px] tracking-[0.14em] text-[var(--fg-dim)] uppercase">
-                          Website
+                          {words.website}
                         </dt>
-                        <dd className="mt-2">
+                        <dd className="mt-2 [overflow-wrap:anywhere]">
                           <a
                             href={PRIVACY_META.contactWebsite}
                             className="text-[15px] font-medium text-[var(--accent)] underline-offset-4 hover:underline"
                           >
-                            {PRIVACY_META.contactWebsite}
+                            {/* On a phone the address breaks before a dot. */}
+                            {PRIVACY_META.contactWebsite.split('.').map((part, index) => (
+                              <Fragment key={part}>
+                                {index > 0 ? <wbr /> : null}
+                                {index > 0 ? `.${part}` : part}
+                              </Fragment>
+                            ))}
                           </a>
                         </dd>
                       </div>
                       <div className="rounded-2xl border border-[var(--line)] bg-white/[0.02] p-4">
                         <dt className="font-mono-pulse text-[10px] tracking-[0.14em] text-[var(--fg-dim)] uppercase">
-                          Email
+                          {words.email}
                         </dt>
-                        <dd className="mt-2">
+                        <dd className="mt-2 [overflow-wrap:anywhere]">
                           <a
                             href={`mailto:${PRIVACY_META.contactEmail}`}
                             className="text-[15px] font-medium text-[var(--accent)] underline-offset-4 hover:underline"
@@ -251,8 +275,7 @@ export function PrivacyPolicy() {
             ))}
 
             <p className="px-1 pt-2 text-sm text-[var(--fg-dim)]">
-              © {new Date().getFullYear()} {SITE.author}. Pulse Diagnostics is local-first and
-              observation-only.
+              © {new Date().getFullYear()} {SITE.author}. {words.closing}
             </p>
           </div>
         </div>

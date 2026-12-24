@@ -1,17 +1,20 @@
+'use client'
+
 import { Contrast, Minus, Search, Settings, Square, X } from 'lucide-react'
 import { PulseLogo } from '@/components/icons/PulseLogo'
 import { cn } from '@/lib/cn'
+import { useLang } from '@/lib/i18n'
 import { PULSE_COLORS } from './shared'
 
 const PAGES = [
-  'Timeline',
-  'Crashes',
-  'System Health',
-  'History',
-  'Inventory',
-  'Reports',
-  'Diagnostics',
-  'Assistant',
+  'timeline',
+  'crashes',
+  'health',
+  'history',
+  'inventory',
+  'reports',
+  'diagnostics',
+  'assistant',
 ] as const
 
 export type PulsePage = (typeof PAGES)[number]
@@ -26,6 +29,8 @@ export function PulseAppShell({
   children: React.ReactNode
   className?: string
 }) {
+  const { t } = useLang()
+
   return (
     <div
       className={cn(
@@ -44,12 +49,12 @@ export function PulseAppShell({
               page === active ? 'bg-[#26262B] text-white' : 'text-white/65',
             )}
           >
-            {page}
+            {t.productDemo.pages[page].title}
           </span>
         ))}
         <span className="ml-auto flex items-center gap-1.5 text-[11px] text-white/60">
           <span className="live-dot size-1.5 rounded-full bg-[#34D399]" />
-          Watching
+          {t.assistantDemo.watching}
         </span>
         <span className="ml-3 flex items-center gap-4 text-white/65">
           <Search className="size-3.5" />
