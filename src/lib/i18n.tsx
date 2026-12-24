@@ -40,6 +40,20 @@ const en = {
     privacy: 'privacy',
     localFirst: 'local-first',
   },
+  assistantDemo: {
+    label: 'The Assistant page of Pulse, with sample data',
+    watching: 'Watching',
+    thinking: 'Thinking…',
+    answered: 'Answered on this PC at 09:45.',
+    newConversation: 'New conversation',
+    askNext: 'Ask next',
+    read: 'What it read for this',
+    nothingRead: 'Nothing yet.',
+    canBeWrong:
+      'A local AI can be wrong. This is what Pulse read for it, so you can check the answer.',
+    hint: 'Ask about this PC',
+    staysHere: 'Runs on this PC, sends nothing',
+  },
   translate: {
     eyebrow: 'The Pulse idea',
     title: 'Windows already knows. Pulse explains.',
@@ -387,6 +401,20 @@ const tr: Dict = {
     license: 'lisans',
     privacy: 'gizlilik',
     localFirst: 'yerel',
+  },
+  assistantDemo: {
+    label: 'Pulse’ın Asistan sayfası, örnek verilerle',
+    watching: 'İzliyor',
+    thinking: 'Düşünüyor…',
+    answered: 'Bu bilgisayarda yanıtlandı: 09:45.',
+    newConversation: 'Yeni sohbet',
+    askNext: 'Sırada ne sorabilirsiniz',
+    read: 'Bunun için okudukları',
+    nothingRead: 'Henüz bir şey yok.',
+    canBeWrong:
+      'Yerel yapay zekâ yanılabilir. Yanıtı denetleyebilmeniz için Pulse’ın okudukları burada.',
+    hint: 'Bu bilgisayar hakkında sorun',
+    staysHere: 'Burada çalışır, veri göndermez',
   },
   translate: {
     eyebrow: 'Pulse’ın fikri',
