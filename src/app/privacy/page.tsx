@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { PrivacyPolicy } from '@/components/privacy/PrivacyPolicy'
-import { PRIVACY_META, PRIVACY_SECTIONS } from '@/lib/privacy'
+import { PRIVACY, PRIVACY_META } from '@/lib/privacy'
 import { SITE } from '@/lib/constants'
 import { LanguageProvider } from '@/lib/i18n'
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'article',
-    title: `${PRIVACY_META.title} · ${SITE.name}`,
+    title: `${PRIVACY.en.title} · ${SITE.name}`,
     description,
     url: PRIVACY_META.canonical,
     siteName: SITE.name,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: `${PRIVACY_META.title} · ${SITE.name}`,
+    title: `${PRIVACY.en.title} · ${SITE.name}`,
     description,
     images: ['/brand/share-512.png'],
   },
@@ -46,7 +46,7 @@ function PrivacyJsonLd() {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: PRIVACY_META.title,
+    name: PRIVACY.en.title,
     description,
     url: PRIVACY_META.canonical,
     dateModified: PRIVACY_META.lastUpdatedIso,
@@ -73,7 +73,7 @@ function PrivacyJsonLd() {
       url: SITE.url,
       email: PRIVACY_META.contactEmail,
     },
-    hasPart: PRIVACY_SECTIONS.map((section) => ({
+    hasPart: PRIVACY.en.sections.map((section) => ({
       '@type': 'WebPageElement',
       name: section.title,
       url: `${PRIVACY_META.canonical}#${section.id}`,
