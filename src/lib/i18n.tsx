@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useSyncExternalStore } from 'react'
 
 export type Lang = 'en' | 'tr'
 
@@ -685,18 +685,45 @@ const LangContext = createContext<LangContextValue>({
   t: en,
 })
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en')
+// The choice lives outside React, so that every page of a visit shares it. The
+// server does not know it and always renders English.
+let chosenLang: Lang | null = null
+const listeners = new Set<() => void>()
 
-  useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (saved === 'tr' || saved === 'en') {
-      setLang(saved)
-    }
-  }, [])
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
 
-  useEffect(() => {
+function savedLang(): Lang {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === 'tr' ? 'tr' : 'en'
+  } catch {
+    return 'en' // The browser blocks storage.
+  }
+}
+
+function currentLang(): Lang {
+  chosenLang ??= savedLang()
+  return chosenLang
+}
+
+function setLang(lang: Lang) {
+  chosenLang = lang
+  try {
     window.localStorage.setItem(STORAGE_KEY, lang)
+  } catch {
+    // The browser blocks storage. The choice then lasts until the page closes.
+  }
+  listeners.forEach((listener) => listener())
+}
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const lang = useSyncExternalStore<Lang>(subscribe, currentLang, () => 'en')
+
+  useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
 
