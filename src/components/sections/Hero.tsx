@@ -49,10 +49,14 @@ export function Hero({ version }: HeroProps) {
           <div className="mb-7 flex items-center justify-center gap-4">
             <PulseLogo size={56} />
             <div className="text-left">
-              <p className="font-mono-pulse text-[11px] tracking-[0.18em] text-[var(--accent)] uppercase">
-                Regn Creative
+              {/* Without lang, a Turkish page writes CREATİVE. */}
+              <p
+                lang="en"
+                className="font-mono-pulse text-[11px] tracking-[0.18em] text-[var(--accent)] uppercase"
+              >
+                {SITE.author}
               </p>
-              <p className="mt-0.5 text-sm text-[var(--fg-dim)]">Windows diagnostics</p>
+              <p className="mt-0.5 text-sm text-[var(--fg-dim)]">{t.hero.kicker}</p>
             </div>
           </div>
 
@@ -60,7 +64,7 @@ export function Hero({ version }: HeroProps) {
             {SITE.name}
           </h1>
           <p className="mt-3 text-xl font-medium tracking-tight text-[var(--accent)] sm:text-2xl">
-            {SITE.tagline}
+            {t.hero.slogan}
           </p>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-pretty text-[var(--fg-dim)] sm:text-lg">
             {t.hero.tagline}

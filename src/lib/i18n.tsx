@@ -14,8 +14,13 @@ const en = {
     faq: 'FAQ',
     githubBtn: 'See on GitHub',
     downloadBtn: 'Get it from Microsoft Store',
+    home: 'Pulse Diagnostics home',
+    sections: 'Primary',
+    language: 'Language',
   },
   hero: {
+    kicker: 'Windows diagnostics',
+    slogan: 'See what Windows is really doing.',
     tagline:
       'Read-only Windows diagnostics with a local AI Assistant — Ollama or LM Studio on this PC. No cloud AI required.',
     primaryBtn: 'See on GitHub',
@@ -24,6 +29,16 @@ const en = {
     promise: 'Observation only. Local AI Assistant. No telemetry cloud. Read-only tools.',
     whatsNew: 'New in 1.7: see what your PC was doing when it happened',
     featured: 'Featured on GitHub Trending (Dart), Trendshift and Upstar',
+  },
+  shields: {
+    label: 'Project status',
+    platform: 'platform',
+    release: 'release',
+    interface: 'UI',
+    service: 'service',
+    license: 'license',
+    privacy: 'privacy',
+    localFirst: 'local-first',
   },
   translate: {
     eyebrow: 'The Pulse idea',
@@ -130,7 +145,7 @@ const en = {
       {
         title: 'Local Reports',
         description:
-          'Export health, timeline, diagnostics, or inventory as JSON, CSV, HTML, or PDF — with user and computer names, IPs and serial numbers hidden by default.',
+          'Export health, timeline, diagnostics, or inventory as JSON, CSV, HTML, or PDF — with user and computer names, IPs and serial numbers hidden by default. Look through the file before you share it.',
       },
       {
         title: 'Background & tray',
@@ -347,47 +362,62 @@ const tr: Dict = {
     faq: 'SSS',
     githubBtn: 'GitHub’da gör',
     downloadBtn: 'Microsoft Store’dan edinin',
+    home: 'Pulse Diagnostics ana sayfası',
+    sections: 'Bölümler',
+    language: 'Dil',
   },
   hero: {
+    kicker: 'Windows tanılama',
+    slogan: 'Windows’un gerçekte ne yaptığını görün.',
     tagline:
-      'Yerel AI Assistant ile salt okunur Windows tanılama — Ollama veya LM Studio bu PC’de. Bulut AI gerekmez.',
+      'Windows’u yalnızca izleyen bir tanılama uygulaması ve bu bilgisayarda Ollama veya LM Studio ile çalışan yerel bir Asistan. Buluttaki yapay zekâya gerek yok.',
     primaryBtn: 'GitHub’da gör',
     secondaryBtn: 'Microsoft Store’dan edinin',
     downloadBtn: 'Microsoft Store’dan edinin',
-    promise: 'Yalnızca gözlem. Yerel AI Assistant. Telemetri bulutu yok. Salt okunur araçlar.',
+    promise: 'Yalnızca izler. Yerel Asistan da yalnızca okuyabilir. Telemetri yok, bulut yok.',
     whatsNew: '1.7’de yeni: sorun çıktığında bilgisayarın ne yaptığını görün',
     featured: 'GitHub Trending (Dart), Trendshift ve Upstar’da öne çıktı',
   },
+  shields: {
+    label: 'Proje durumu',
+    platform: 'platform',
+    release: 'sürüm',
+    interface: 'arayüz',
+    service: 'hizmet',
+    license: 'lisans',
+    privacy: 'gizlilik',
+    localFirst: 'yerel',
+  },
   translate: {
-    eyebrow: 'Pulse fikri',
+    eyebrow: 'Pulse’ın fikri',
     title: 'Windows zaten biliyor. Pulse anlatıyor.',
-    description: 'Aynı olaylar. Farklı dil. Teknik detay bir tık uzağınızda.',
-    badLabel: 'Event Viewer',
+    description: 'Aynı olaylar, farklı bir dil. Teknik ayrıntı bir tık uzağınızda.',
+    badLabel: 'Olay Görüntüleyicisi',
     goodLabel: 'Pulse',
     rows: [
       {
-        bad: 'Application Error · Event ID 1000',
-        good: 'Explorer beklenmedik şekilde kapandı. Windows Explorer’ı yeniden başlattı.',
+        bad: 'Application Error · Olay Kimliği 1000',
+        good: 'Windows Gezgini beklenmedik şekilde kapandı. Windows onu yeniden başlattı.',
       },
       {
         bad: 'Service Control Manager · 7036',
-        good: 'Windows Update servisi çalışan duruma geçti.',
+        good: 'Windows Update hizmeti çalışmaya başladı.',
       },
       {
         bad: 'Kernel-Power · 41',
-        good: 'Sistem temiz kapanış olmadan yeniden başladı.',
+        good: 'Bilgisayar düzgün kapatılmadan yeniden başladı.',
       },
     ],
   },
   productDemo: {
-    eyebrow: 'Pulse’un içi',
+    eyebrow: 'Pulse’ın içi',
     title: 'Her sayfa bir cümleyle başlıyor',
     description: 'Önce önemli olan, altında ayrıntılar. Uygulamanın kendisi, örnek verilerle.',
     pages: {
       timeline: {
         title: 'Zaman çizelgesi',
         description:
-          'Windows’un bildirdikleri, bilgisayarın o sırada ne yaptığı ve en çok hangi uygulamaların kullandığıyla yan yana.',
+          'Windows’un bildirdikleri, bilgisayarın o sırada ne yaptığı ve onu en çok hangi uygulamaların kullandığıyla yan yana.',
       },
       crashes: {
         title: 'Çökmeler',
@@ -416,12 +446,12 @@ const tr: Dict = {
       diagnostics: {
         title: 'Tanılama',
         description:
-          'Pulse’un kendisi çalışıyor mu: bir olayın Windows’tan pencereye kadarki yolu.',
+          'Pulse’ın kendisi çalışıyor mu: bir olayın Windows’tan pencereye kadarki yolu.',
       },
       assistant: {
         title: 'Asistan',
         description:
-          'Yerel bir yapay zekâya bu bilgisayarı sorun, yanıtını Pulse’un okuduklarıyla karşılaştırın.',
+          'Yerel bir yapay zekâya bu bilgisayarı sorun, yanıtını Pulse’ın okuduklarıyla karşılaştırın.',
       },
       settings: {
         title: 'Ayarlar',
@@ -434,102 +464,102 @@ const tr: Dict = {
     eyebrow: 'Özellikler',
     title: 'Windows’u anlamak için gereken her şey.',
     description:
-      'Profesyonel bir gözlemlenebilirlik aracı olarak tasarlandı — başka bir temizleyici veya antivirüs değil.',
+      'Windows’u izleyip anlatan profesyonel bir araç. Yeni bir temizleyici, hızlandırıcı ya da antivirüs değil.',
     items: [
       {
-        title: 'Yerel AI Assistant',
+        title: 'Yerel Asistan',
         description:
-          'Uygulama içinde bu PC hakkında sorun — Ollama veya LM Studio ile salt okunur tanılama, akan yanıtlar, bulut AI gerekmez.',
+          'Uygulamanın içinde bu bilgisayar hakkında soru sorun. Ollama veya LM Studio ile burada çalışır, yalnızca okur, yanıtı yazarken gösterir. Buluttaki yapay zekâya gerek yok.',
       },
       {
         title: 'Anlaşılır zaman çizelgesi',
         description:
-          'Windows’un bildirdikleri sade bir dille ve bilgisayarın o sırada ne yaptığıyla yan yana — teknik ayrıntı ve ham XML yalnızca istediğinizde.',
+          'Windows’un bildirdikleri sade bir dille ve bilgisayarın o sırada ne yaptığıyla yan yana. Teknik ayrıntı ve ham XML yalnızca istediğinizde.',
       },
       {
-        title: 'Çökme Açıklayıcı',
+        title: 'Çökme açıklayıcı',
         description:
-          'Mavi ekranlar, uygulama çökmeleri ve ani yeniden başlatmalar nedenine göre gruplanır — stop kodu, uygulamanın çöktüğü dosya ve neye bakmanız gerektiğiyle.',
+          'Mavi ekranlar, uygulama çökmeleri ve ani yeniden başlatmalar nedenine göre gruplanır: durdurma kodu, uygulamanın çöktüğü dosya ve neye bakmanız gerektiğiyle.',
       },
       {
-        title: 'Sistem Sağlığı',
+        title: 'Sistem sağlığı',
         description:
-          'Bilgisayarın ne yaptığını söyleyen bir cümle, canlı grafikler ve en çok kullanan uygulamalar — şimdi ya da son 24 saatin herhangi bir anında.',
+          'Bilgisayarın ne yaptığını söyleyen bir cümle, canlı grafikler ve onu en çok kullanan uygulamalar; şimdi ya da son 24 saatin herhangi bir anında.',
       },
       {
-        title: 'Donanım Envanteri',
+        title: 'Donanım envanteri',
         description:
-          'İçindeki parçalar, bağlı aygıtlar, uygulamalar, hizmetler ve sürücüler — ve her aygıtın çalışıp çalışmadığı.',
+          'Yerleşik parçalar, bağlı aygıtlar, uygulamalar, hizmetler ve sürücüler; ayrıca her aygıtın çalışıp çalışmadığı.',
       },
       {
-        title: 'Yerel Raporlar',
+        title: 'Yerel raporlar',
         description:
-          'Sağlık, zaman çizelgesi, tanılama veya envanteri JSON, CSV, HTML veya PDF olarak aktarın — kullanıcı ve bilgisayar adları, IP’ler ve seri numaraları varsayılan olarak gizlenir.',
+          'Sistem sağlığını, zaman çizelgesini, tanılamayı ya da envanteri JSON, CSV, HTML veya PDF olarak dışa aktarın. Kullanıcı ve bilgisayar adları, IP adresleri ve seri numaraları varsayılan olarak gizlenir. Paylaşmadan önce dosyaya göz atın.',
       },
       {
-        title: 'Arka plan ve tepsi',
+        title: 'Arka planda izleme',
         description:
-          'Pulse’u sistem tepsisinde tutun; arka plan izleme ve kritik durumlar için yerel Windows bildirimleri.',
+          'Pulse’ı saatin yanındaki simgesiyle açık tutun; arka planda izler ve kritik durumları Windows bildirimiyle haber verir.',
       },
       {
-        title: 'Derin Tanılama',
+        title: 'Derin tanılama',
         description:
-          'Windows günlüklerinden pencereye kadar Pulse’un kendisi çalışıyor mu; ayrıntılar için geliştirici araçlarıyla.',
+          'Windows günlüklerinden pencereye kadar Pulse’ın kendisi çalışıyor mu; ayrıntılar için geliştirici araçlarıyla.',
       },
       {
-        title: 'Görünüm Kontrolü',
+        title: 'Görünüm ayarları',
         description:
           'Windows ile aynı, açık ya da koyu tema; kendi renginiz, yazı boyutu, daha sık satırlar ve daha sakin hareketler.',
       },
       {
-        title: 'Salt Okunur',
+        title: 'Yalnızca izler',
         description:
-          'İşletim sistemi davranışını asla değiştirmez. Assistant komut çalıştıramaz veya sistemi değiştiremez.',
+          'Windows’un çalışmasını asla değiştirmez. Asistan komut çalıştıramaz, sistemi değiştiremez.',
       },
       {
-        title: 'Yerel Öncelikli',
+        title: 'Her şey bilgisayarınızda',
         description:
-          'Hesap yok, senkron yok, telemetri yok. Tercihler, dışa aktarımlar ve yerel AI cihazda kalır.',
+          'Hesap yok, eşitleme yok, telemetri yok. Tercihleriniz, dışa aktardıklarınız ve yerel yapay zekâ bu bilgisayarda kalır.',
       },
       {
-        title: 'Başka PC’lerin Günlükleri',
+        title: 'Başka bilgisayarların günlükleri',
         description:
-          'Başka bir bilgisayardan alınan .evtx dosyasını açın ve sade dille okuyun — teknik destek için ideal.',
+          'Başka bir bilgisayardan dışa aktarılan .evtx dosyasını açın ve sade bir dille okuyun. Teknik destek verenler için kullanışlıdır.',
       },
     ],
   },
   why: {
     eyebrow: 'Neden Pulse',
-    title: 'Event Viewer’ı çözmeyi bırakın',
+    title: 'Olay Görüntüleyicisi’ni çözmekle uğraşmayın',
     description:
-      'Windows kendisi hakkında her şeyi zaten biliyor. Pulse bunu size ve bu PC’deki yerel AI’ya gösterir.',
+      'Windows kendisi hakkında her şeyi zaten biliyor. Pulse bunu size ve bu bilgisayardaki yerel yapay zekâya gösterir.',
     withoutTitle: 'Pulse olmadan',
     withoutItems: [
-      'Opak Event ID’ler ve XML',
-      'Event Viewer, Aygıt Yöneticisi ve PerfMon arasında dağılmış araçlar',
-      'Bulut AI gerçek Windows bağlamı olmadan tahmin eder',
-      'Temiz bir destek paketi dışa aktarmak zor',
+      'Anlaşılması zor olay kimlikleri ve XML',
+      'Olay Görüntüleyicisi, Aygıt Yöneticisi ve Performans İzleyicisi arasında gidip gelmek',
+      'Buluttaki yapay zekâ, Windows’ta ne olduğunu bilmeden tahmin yürütür',
+      'Destek için düzenli bir dosya hazırlamak zor',
     ],
     withTitle: 'Pulse ile',
     withItems: [
-      'Sade dilde zaman çizelgesi + canlı sağlık',
-      'Yerleşik yerel AI Assistant (Ollama / LM Studio)',
-      'Tek alanda envanter, raporlar ve tepsi izleme',
-      'Yalnızca gözlem — hiçbir şey PC’den çıkmaz',
+      'Sade bir dille zaman çizelgesi ve canlı sistem sağlığı',
+      'Uygulamanın içinde yerel Asistan (Ollama / LM Studio)',
+      'Envanter, raporlar ve arka planda izleme tek uygulamada',
+      'Yalnızca izler, hiçbir şey bilgisayardan çıkmaz',
     ],
   },
   download: {
     eyebrow: 'İndir',
-    title: 'Pulse’u Windows için edinin',
+    title: 'Windows için Pulse’ı edinin',
     description:
-      'Microsoft Store’dan kurun. Pulse için hesap yok, telemetri bulutu yok — bilgisayarınızda yerel kalır.',
+      'Microsoft Store’dan kurun. Pulse için hesap gerekmez, telemetri ve bulut yoktur. Her şey bilgisayarınızda kalır.',
     latestVersion: 'En son sürüm',
     win10Badge: 'Windows 10 uyumlu',
     downloadBtn: 'Microsoft Store’dan edinin',
     githubBtn: 'GitHub’da gör',
     releasesBtn: 'Sürüm notları',
-    sourcePrefix: 'Kaynak ve kurulum',
-    comingSoon: 'Önerilen kurulum Microsoft Store — kaynak ve sürüm notları GitHub’da.',
+    sourcePrefix: 'Kaynak kod ve kurulum dosyası',
+    comingSoon: 'Önerilen kurulum yolu Microsoft Store. Kaynak kod ve sürüm notları GitHub’da.',
     signingPolicy: 'Kod imzalama politikası',
     signing:
       'Ücretsiz kod imzalama SignPath.io, sertifika SignPath Foundation tarafından sağlanır.',
@@ -537,19 +567,19 @@ const tr: Dict = {
   faq: {
     eyebrow: 'SSS',
     title: 'Net cevaplar',
-    description: 'Kısaca: salt okunur, yerel öncelikli, açık kaynak.',
+    description: 'Kısaca: yalnızca izler, veriler bilgisayarınızda kalır, açık kaynaklıdır.',
     items: [
       {
         q: 'Pulse Windows’u değiştirir mi?',
-        a: 'Hayır. Pulse yalnızca gözlem yapar — enjeksiyon, hook, yama veya OS davranışı değişikliği yok.',
+        a: 'Hayır. Pulse yalnızca izler: başka programların içine girmez, onlara kod eklemez, Windows dosyalarını ve Windows’un çalışmasını değiştirmez.',
       },
       {
-        q: 'Veri yüklüyor mu?',
-        a: 'Hayır. Bulut, telemetri ve analitik yok. Yerel bir rapor dışa aktarmadığınız sürece veri makineden çıkmaz.',
+        q: 'Verilerimi bir yere yüklüyor mu?',
+        a: 'Hayır. Bulut, telemetri ve kullanım istatistiği yok. Siz bir raporu dışa aktarmadıkça veriler bilgisayardan çıkmaz.',
       },
       {
         q: 'Hesap gerektiriyor mu?',
-        a: 'Hesap yok, oturum açma yok. Servisi kurun, uygulamayı açın, Zaman çizelgesi’ne veya Sistem sağlığı’na bakın.',
+        a: 'Hesap yok, oturum açma yok. Hizmeti kurun, uygulamayı açın, Zaman çizelgesi’ne veya Sistem sağlığı’na bakın.',
       },
       {
         q: 'Açık kaynak mı?',
@@ -561,15 +591,15 @@ const tr: Dict = {
       },
       {
         q: 'Bu bir temizleyici veya antivirüs mü?',
-        a: 'Hayır. Pulse temizleyici, optimizasyon veya antivirüs özellikleri eklemez — yalnızca gözlemlenebilirlik.',
+        a: 'Hayır. Pulse’a temizleme, hızlandırma veya antivirüs özelliği asla eklenmez. Pulse yalnızca izler ve gösterir.',
       },
       {
-        q: 'Pulse mavi ekranı veya rastgele yeniden başlamayı açıklayabilir mi?',
-        a: 'Evet. Pulse stop kodunu ve yeniden başlama olayını okuyup ne olduğunu tek cümleyle söyler — mavi ekran (olası sebebiyle), zorla kapatma ya da elektrik kesintisi / donanım arızası — ve neye bakmanız gerektiğini gösterir.',
+        q: 'Pulse mavi ekranı veya ani bir yeniden başlatmayı açıklayabilir mi?',
+        a: 'Evet. Pulse durdurma kodunu ve yeniden başlatma olayını okuyup ne olduğunu tek cümleyle söyler: mavi ekran (çoğunlukla neden olduğuyla), zorla kapatma ya da elektrik kesintisi veya donanım arızası. Ayrıca neye bakmanız gerektiğini gösterir.',
       },
       {
         q: 'Pulse yapay zekâ içeriyor mu?',
-        a: 'Evet — Pulse Assistant yerelde Ollama veya LM Studio ile çalışır. CPU, bellek, GPU, depolama, ağ, süreç ve olayları salt okunur araçlarla analiz eder. Bulut AI gerekmez; komut çalıştıramaz veya sistemi değiştiremez.',
+        a: 'Evet. Asistan, Ollama veya LM Studio ile bu bilgisayarda çalışır. İşlemciyi, belleği, ekran kartını, diskleri, ağı, işlemleri ve olayları yalnızca okuyan araçlarla inceler. Buluttaki yapay zekâya gerek yok. Komut çalıştıramaz, sistemi değiştiremez.',
       },
     ],
   },
@@ -580,9 +610,9 @@ const tr: Dict = {
     privacy: 'Gizlilik',
   },
   floating: {
-    hint: 'Canlı timeline önizleme',
-    note: 'Demo önizlemesi — olaylar yalnızca bu sekmede kalır',
-    open: 'Pulse demosunu aç',
+    hint: 'Canlı zaman çizelgesi önizlemesi',
+    note: 'Örnek önizleme, olaylar yalnızca bu sekmede kalır',
+    open: 'Pulse örneğini aç',
     close: 'Kapat',
   },
   press: {
@@ -633,7 +663,7 @@ const tr: Dict = {
       },
       {
         title: 'Zaman çizelgesinde adıyla',
-        description: '“Application Crashed” yerine “Discord Crashed”; hata ve dosyayla birlikte.',
+        description: '“Uygulama çöktü” yerine “Discord çöktü”; hata ve dosyayla birlikte.',
       },
       {
         title: 'Çökme geçmişi raporu',
@@ -644,15 +674,15 @@ const tr: Dict = {
     earlierTitle: '1.5’te yeni',
     earlierItems: [
       {
-        title: 'Tüm GPU’lar',
-        description: 'Dahili ve harici GPU yan yana; her birinin yükü ve belleğiyle.',
+        title: 'Tüm ekran kartları',
+        description: 'Tümleşik ve harici ekran kartları yan yana; her birinin yükü ve belleğiyle.',
       },
       {
-        title: 'Görev Yöneticisi gibi GPU yükü',
+        title: 'Görev Yöneticisi gibi ekran kartı yükü',
         description: 'Görev Yöneticisi ile aynı yöntemle hesaplanır, sayılar örtüşür.',
       },
       {
-        title: 'Beklenen olayları gizleyin',
+        title: 'Beklediğiniz olayları gizleyin',
         description:
           'Bildiğiniz bir olay türünü zaman çizelgesinden kaldırın. Raporlar yine her olayı içerir.',
       },
@@ -665,7 +695,7 @@ const tr: Dict = {
   productHunt: {
     live: 'Yayında',
     title: 'Pulse Product Hunt’ta yayında',
-    subtitle: 'göz at, yorumunu paylaş',
+    subtitle: 'göz atın, yorumunuzu paylaşın',
   },
 }
 

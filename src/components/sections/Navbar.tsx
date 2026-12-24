@@ -3,17 +3,17 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Container } from '@/components/ui/Container'
+import { LanguageSwitch } from '@/components/ui/LanguageSwitch'
 import { PulseLogo } from '@/components/icons/PulseLogo'
-import { FlagEn, FlagTr } from '@/components/demo/flags'
 import { MicrosoftStoreBadge } from '@/components/MicrosoftStoreBadge'
 import { ProductHuntBanner } from '@/components/sections/ProductHuntBanner'
 import { SITE } from '@/lib/constants'
-import { useLang, type Lang } from '@/lib/i18n'
+import { useLang } from '@/lib/i18n'
 import { cn } from '@/lib/cn'
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const { lang, setLang, t } = useLang()
+  const { t } = useLang()
 
   const links = [
     { href: '#translate', label: t.nav.translate },
@@ -43,14 +43,14 @@ export function Navbar() {
         )}
       >
         <Container className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
+          <Link href="/" className="flex items-center gap-2.5" aria-label={t.nav.home}>
             <PulseLogo />
             <span className="text-[15px] font-semibold tracking-tight text-[var(--fg)]">
               {SITE.name}
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label={t.nav.sections}>
             {links.map((link) => (
               <a
                 key={link.href}
@@ -63,35 +63,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <div
-              className="flex items-center gap-0.5 rounded-full bg-[var(--tile)] p-1 ring-1 ring-[var(--line)]"
-              role="group"
-              aria-label="Language"
-            >
-              {(
-                [
-                  { code: 'en', label: 'English', Flag: FlagEn },
-                  { code: 'tr', label: 'Türkçe', Flag: FlagTr },
-                ] as Array<{ code: Lang; label: string; Flag: typeof FlagEn }>
-              ).map(({ code, label, Flag }) => (
-                <button
-                  key={code}
-                  type="button"
-                  aria-label={label}
-                  aria-pressed={lang === code}
-                  className={cn(
-                    'flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[11px] font-semibold uppercase transition-all',
-                    lang === code
-                      ? 'bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-sm)] ring-1 ring-[var(--line)]'
-                      : 'text-[var(--fg-dim)] opacity-70 hover:opacity-100',
-                  )}
-                  onClick={() => setLang(code)}
-                >
-                  <Flag className="rounded-[3px]" />
-                  <span className="hidden xl:inline">{code}</span>
-                </button>
-              ))}
-            </div>
+            <LanguageSwitch />
 
             <MicrosoftStoreBadge size="small" className="hidden sm:inline-flex" />
           </div>
