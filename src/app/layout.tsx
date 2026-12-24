@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { Geist, Geist_Mono, JetBrains_Mono, Manrope } from 'next/font/google'
+import { Geist, JetBrains_Mono, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { SITE } from '@/lib/constants'
@@ -18,15 +18,9 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 })
 
-/** Geist / Geist Mono: the typefaces of the Pulse app, used inside the product demos. */
+/** The typeface of the Pulse app, used in the Assistant demo. */
 const geist = Geist({
   variable: '--font-geist',
-  subsets: ['latin'],
-  display: 'swap',
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
   subsets: ['latin'],
   display: 'swap',
 })
@@ -61,7 +55,7 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: [
       {
-        url: '/brand/logo-512.png',
+        url: '/brand/share-512.png',
         width: 512,
         height: 512,
         alt: `${SITE.name} — see what Windows is really doing`,
@@ -72,7 +66,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
-    images: ['/brand/logo-512.png'],
+    images: ['/brand/share-512.png'],
   },
   icons: {
     icon: [
@@ -97,7 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${jetbrains.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${jetbrains.variable} ${geist.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {children}

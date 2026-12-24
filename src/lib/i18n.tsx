@@ -7,7 +7,7 @@ export type Lang = 'en' | 'tr'
 const en = {
   nav: {
     translate: 'Translate',
-    demo: 'Demo',
+    demo: 'Pages',
     features: 'Features',
     why: 'Why Pulse',
     download: 'Download',
@@ -22,7 +22,7 @@ const en = {
     secondaryBtn: 'Get it from Microsoft Store',
     downloadBtn: 'Get it from Microsoft Store',
     promise: 'Observation only. Local AI Assistant. No telemetry cloud. Read-only tools.',
-    whatsNew: 'New in 1.6: see what crashed, and why',
+    whatsNew: 'New in 1.7: see what your PC was doing when it happened',
     featured: 'Featured on GitHub Trending (Dart), Trendshift and Upstar',
   },
   translate: {
@@ -48,26 +48,53 @@ const en = {
   },
   productDemo: {
     eyebrow: 'Inside Pulse',
-    title: 'Same chrome as the installed app',
-    description:
-      'Timeline, System Health, Inventory, Reports, Diagnostics, Settings — plus the built-in local AI Assistant.',
-    timelineTitle: 'Timeline',
-    crashesTitle: 'Crashes',
-    timelineDesc:
-      'A plain-language summary of the last hour, a 24-hour activity strip, and a story feed — detail on demand.',
-    healthTitle: 'System Health',
-    healthDesc:
-      'An overview bento with health score, memory ring, CPU, GPU, and network — plus 60-second charts.',
-    inventoryTitle: 'Inventory',
-    inventoryDesc: 'Browse system, devices, and software — services, drivers, and hardware trees.',
-    reportsTitle: 'Reports',
-    reportsDesc: 'Export templates as JSON, CSV, HTML, or PDF — everything stays on this PC.',
-    diagnosticsTitle: 'Diagnostics',
-    diagnosticsDesc: 'IPC latency, throughput, reconnect history, and recovery actions.',
-    settingsTitle: 'Settings',
-    assistantTitle: 'Assistant',
-    settingsDesc:
-      'Theme, accents, tray background monitoring, and local notifications — stored on this PC.',
+    title: 'Every page starts with a sentence',
+    description: 'What matters first, the details below it. The real app, shown with sample data.',
+    pages: {
+      timeline: {
+        title: 'Timeline',
+        description:
+          'What Windows reported, next to what the PC was doing and which apps used the most at that moment.',
+      },
+      crashes: {
+        title: 'Crashes',
+        description:
+          'Every cause on one line, with a mark for each time it happened, what is behind it and what helps.',
+      },
+      health: {
+        title: 'System Health',
+        description:
+          'Processor, memory, disk, network and graphics card, each with its last minute and the apps that use it.',
+      },
+      history: {
+        title: 'History',
+        description: 'The last seven days, one row each, with the day’s chart and its problems.',
+      },
+      inventory: {
+        title: 'Inventory',
+        description:
+          'The whole PC on one page: what is built in, connected and installed, and whether every device works.',
+      },
+      reports: {
+        title: 'Reports',
+        description:
+          'See the file before you save it, as PDF, HTML, CSV or JSON. Everything stays on this PC.',
+      },
+      diagnostics: {
+        title: 'Diagnostics',
+        description: 'Whether Pulse itself works: the way of an event from Windows to the window.',
+      },
+      assistant: {
+        title: 'Assistant',
+        description:
+          'Ask a local AI about this PC, and check its answer against what Pulse read for it.',
+      },
+      settings: {
+        title: 'Settings',
+        description:
+          'Theme, color, text size, language and alerts. Every change of the look shows at once.',
+      },
+    },
   },
   features: {
     eyebrow: 'Features',
@@ -83,7 +110,7 @@ const en = {
       {
         title: 'Human Timeline',
         description:
-          'Live event feed with severity filters — plain language first, raw detail when you ask.',
+          'What Windows reported in plain language, next to what the PC was doing — technical detail and raw XML when you ask.',
       },
       {
         title: 'Crash Explainer',
@@ -93,16 +120,17 @@ const en = {
       {
         title: 'System Health',
         description:
-          'Live charts with semantic colors — green 0–49%, yellow 50–69%, orange 70–89%, red 90–100%.',
+          'A sentence that says what the PC is doing, live charts, and the apps that use the most — now or at any moment of the last 24 hours.',
       },
       {
         title: 'Hardware Inventory',
-        description: 'System, devices, and software trees — services, drivers, USB, PCI, and more.',
+        description:
+          'Built-in parts, connected devices, apps, services and drivers — and whether every device works.',
       },
       {
         title: 'Local Reports',
         description:
-          'Export health, timeline, diagnostics, or inventory as JSON, CSV, HTML, or PDF — with names, IPs and serial numbers masked so they are safe to share.',
+          'Export health, timeline, diagnostics, or inventory as JSON, CSV, HTML, or PDF — with user and computer names, IPs and serial numbers hidden by default.',
       },
       {
         title: 'Background & tray',
@@ -112,11 +140,12 @@ const en = {
       {
         title: 'Deep Diagnostics',
         description:
-          'IPC health, latency, throughput, collectors, pipeline stages, and ping tools.',
+          'Whether Pulse itself works, from the Windows logs to the window, with developer tools for the details.',
       },
       {
         title: 'Appearance Control',
-        description: 'System / Light / Dark themes, accent colors, compact mode, and motion speed.',
+        description:
+          'Same as Windows, light or dark, your own color, text size, closer rows and calmer movement.',
       },
       {
         title: 'Read-only',
@@ -154,12 +183,6 @@ const en = {
       'Inventory, reports, and tray monitoring in one workspace',
       'Observation only — nothing leaves the PC',
     ],
-  },
-  screens: {
-    eyebrow: 'Interface',
-    title: 'The real Pulse app',
-    description:
-      'Timeline, Crashes, Health, Assistant, Inventory and Reports — Pulse 1.6 with sample data.',
   },
   download: {
     eyebrow: 'Download',
@@ -200,7 +223,7 @@ const en = {
       },
       {
         q: 'Does it support Windows 10?',
-        a: 'Yes. Pulse targets Windows 10/11 with the dark-first Midnight interface.',
+        a: 'Yes. Pulse runs on Windows 10 and 11, in a light and a dark theme.',
       },
       {
         q: 'Is this a cleaner or antivirus?',
@@ -234,11 +257,35 @@ const en = {
     read: 'Read the article',
   },
   whatsNew: {
-    eyebrow: 'New in 1.6',
-    title: 'Pulse 1.6 shows what crashed, and why.',
+    eyebrow: 'New in 1.7',
+    title: 'See what your PC was doing when it happened.',
     description:
-      'A Crashes page for blue screens, app crashes and sudden restarts, grouped by cause and explained in plain words.',
+      'Pick a crash, and Pulse shows how busy the PC was at that moment and which apps used the most.',
+    screenAlt:
+      'The Timeline of Pulse 1.7: Discord crashed while blender used most of the graphics card',
     items: [
+      {
+        title: 'Events with their chart',
+        description:
+          'The Timeline shows processor, memory, disk, network and graphics card beside the events.',
+      },
+      {
+        title: 'The last 24 hours',
+        description:
+          'Click any moment on the time bar to see the PC as it was, also on System Health.',
+      },
+      {
+        title: 'Seven days of history',
+        description:
+          'One row for each day. Recorded on this PC only, without window titles, files or websites.',
+      },
+      {
+        title: 'Pulse in Turkish',
+        description: 'Same as Windows, English or Türkçe. Change it in Settings, it applies at once.',
+      },
+    ],
+    previousTitle: 'New in 1.6',
+    previousItems: [
       {
         title: 'Crashes page',
         description:
@@ -260,10 +307,8 @@ const en = {
           'Export it as PDF, HTML, CSV or JSON, or ask the local Assistant what crashed.',
       },
     ],
-    previousTitle: 'New in 1.5',
-    videoLabel: 'Pulse 1.6 release video',
-    captionsLabel: 'English',
-    previousItems: [
+    earlierTitle: 'New in 1.5',
+    earlierItems: [
       {
         title: 'Every GPU',
         description:
@@ -285,39 +330,6 @@ const en = {
           'A critical event of a type you hid no longer pops up on your desktop.',
       },
     ],
-    earlierTitle: 'New in 1.4',
-    earlierItems: [
-      {
-        title: 'Blue screens, explained',
-        description:
-          'The stop code, what usually causes it and what to check next — not just “Kernel-Power 41”.',
-      },
-      {
-        title: 'Power loss or hardware?',
-        description:
-          'Tells a blue screen, a forced power-off, a power loss and WHEA hardware errors apart.',
-      },
-      {
-        title: 'Logs from another PC',
-        description:
-          'Open an .evtx exported from the PC you are helping and read it the same way.',
-      },
-      {
-        title: 'Reports you can share',
-        description:
-          'User and computer names, IPs and serial numbers are masked in exports by default.',
-      },
-    ],
-  },
-  intro: {
-    title: 'Pulse intro',
-    subtitle: 'Optional — close anytime to browse the site',
-    hint: 'Watch if you want, or skip straight to the site.',
-    skip: 'Continue to site',
-    close: 'Close video',
-    mute: 'Mute',
-    unmute: 'Unmute',
-    unsupported: 'Your browser does not support this video.',
   },
   productHunt: {
     live: 'Live',
@@ -331,7 +343,7 @@ export type Dict = typeof en
 const tr: Dict = {
   nav: {
     translate: 'Çeviri',
-    demo: 'Demo',
+    demo: 'Sayfalar',
     features: 'Özellikler',
     why: 'Neden Pulse',
     download: 'İndir',
@@ -346,7 +358,7 @@ const tr: Dict = {
     secondaryBtn: 'Microsoft Store’dan edinin',
     downloadBtn: 'Microsoft Store’dan edinin',
     promise: 'Yalnızca gözlem. Yerel AI Assistant. Telemetri bulutu yok. Salt okunur araçlar.',
-    whatsNew: '1.6’da yeni: neyin neden çöktüğünü görün',
+    whatsNew: '1.7’de yeni: sorun çıktığında bilgisayarın ne yaptığını görün',
     featured: 'GitHub Trending (Dart), Trendshift ve Upstar’da öne çıktı',
   },
   translate: {
@@ -372,26 +384,53 @@ const tr: Dict = {
   },
   productDemo: {
     eyebrow: 'Pulse’un içi',
-    title: 'Yüklü uygulamayla aynı arayüz',
-    description:
-      'Timeline, Sistem Sağlığı, Envanter, Raporlar, Tanılama, Ayarlar — ve yerleşik yerel AI Assistant.',
-    timelineTitle: 'Timeline',
-    crashesTitle: 'Çökmeler',
-    timelineDesc:
-      'Son bir saatin sade bir özeti, 24 saatlik etkinlik şeridi ve olay akışı — detay isteğe bağlı.',
-    healthTitle: 'Sistem Sağlığı',
-    healthDesc:
-      'Sağlık skoru, bellek halkası, CPU, GPU ve ağ ile genel bakış panosu — ve 60 saniyelik grafikler.',
-    inventoryTitle: 'Envanter',
-    inventoryDesc: 'Sistem, cihaz ve yazılım ağaçları — servisler, sürücüler ve donanım.',
-    reportsTitle: 'Raporlar',
-    reportsDesc:
-      'Şablonları JSON, CSV, HTML veya PDF olarak dışa aktarın — her şey bu PC’de kalır.',
-    diagnosticsTitle: 'Tanılama',
-    diagnosticsDesc: 'IPC gecikmesi, throughput, yeniden bağlanma geçmişi ve kurtarma aksiyonları.',
-    settingsTitle: 'Ayarlar',
-    assistantTitle: 'Asistan',
-    settingsDesc: 'Tema, accent, tepsi arka plan izleme ve yerel bildirimler — bu PC’de saklanır.',
+    title: 'Her sayfa bir cümleyle başlıyor',
+    description: 'Önce önemli olan, altında ayrıntılar. Uygulamanın kendisi, örnek verilerle.',
+    pages: {
+      timeline: {
+        title: 'Zaman çizelgesi',
+        description:
+          'Windows’un bildirdikleri, bilgisayarın o sırada ne yaptığı ve en çok hangi uygulamaların kullandığıyla yan yana.',
+      },
+      crashes: {
+        title: 'Çökmeler',
+        description:
+          'Her neden tek satırda: kaç kez olduğu, arkasında ne olduğu ve neyin işe yarayacağı.',
+      },
+      health: {
+        title: 'Sistem sağlığı',
+        description:
+          'İşlemci, bellek, disk, ağ ve ekran kartı; her biri son bir dakikası ve onu kullanan uygulamalarla.',
+      },
+      history: {
+        title: 'Geçmiş',
+        description: 'Son yedi gün, her güne bir satır; günün grafiği ve sorunlarıyla.',
+      },
+      inventory: {
+        title: 'Envanter',
+        description:
+          'Bütün bilgisayar tek sayfada: içindekiler, bağlı olanlar, yüklü olanlar ve her aygıtın çalışıp çalışmadığı.',
+      },
+      reports: {
+        title: 'Raporlar',
+        description:
+          'Dosyayı kaydetmeden önce görün: PDF, HTML, CSV ya da JSON. Her şey bu bilgisayarda kalır.',
+      },
+      diagnostics: {
+        title: 'Tanılama',
+        description: 'Pulse’un kendisi çalışıyor mu: bir olayın Windows’tan pencereye kadarki yolu.',
+      },
+      assistant: {
+        title: 'Asistan',
+        description:
+          'Yerel bir yapay zekâya bu bilgisayarı sorun, yanıtını Pulse’un okuduklarıyla karşılaştırın.',
+      },
+      settings: {
+        title: 'Ayarlar',
+        description:
+          'Tema, renk, yazı boyutu, dil ve bildirimler. Görünümdeki her değişiklik hemen görünür.',
+      },
+    },
   },
   features: {
     eyebrow: 'Özellikler',
@@ -405,8 +444,9 @@ const tr: Dict = {
           'Uygulama içinde bu PC hakkında sorun — Ollama veya LM Studio ile salt okunur tanılama, akan yanıtlar, bulut AI gerekmez.',
       },
       {
-        title: 'İnsan Timeline’ı',
-        description: 'Şiddet filtreli canlı akış — önce düz dil, ham detay yalnızca istediğinizde.',
+        title: 'Anlaşılır zaman çizelgesi',
+        description:
+          'Windows’un bildirdikleri sade bir dille ve bilgisayarın o sırada ne yaptığıyla yan yana — teknik ayrıntı ve ham XML yalnızca istediğinizde.',
       },
       {
         title: 'Çökme Açıklayıcı',
@@ -416,17 +456,17 @@ const tr: Dict = {
       {
         title: 'Sistem Sağlığı',
         description:
-          'Anlamsal renkli canlı grafikler — yeşil 0–49%, sarı 50–69%, turuncu 70–89%, kırmızı 90–100%.',
+          'Bilgisayarın ne yaptığını söyleyen bir cümle, canlı grafikler ve en çok kullanan uygulamalar — şimdi ya da son 24 saatin herhangi bir anında.',
       },
       {
         title: 'Donanım Envanteri',
         description:
-          'Sistem, cihaz ve yazılım ağaçları — servisler, sürücüler, USB, PCI ve daha fazlası.',
+          'İçindeki parçalar, bağlı aygıtlar, uygulamalar, hizmetler ve sürücüler — ve her aygıtın çalışıp çalışmadığı.',
       },
       {
         title: 'Yerel Raporlar',
         description:
-          'Sağlık, timeline, tanılama veya envanteri JSON, CSV, HTML veya PDF olarak aktarın — paylaşmak için isimler, IP’ler ve seri numaraları gizlenir.',
+          'Sağlık, zaman çizelgesi, tanılama veya envanteri JSON, CSV, HTML veya PDF olarak aktarın — kullanıcı ve bilgisayar adları, IP’ler ve seri numaraları varsayılan olarak gizlenir.',
       },
       {
         title: 'Arka plan ve tepsi',
@@ -436,11 +476,12 @@ const tr: Dict = {
       {
         title: 'Derin Tanılama',
         description:
-          'IPC sağlığı, gecikme, throughput, collector’lar, pipeline aşamaları ve ping araçları.',
+          'Windows günlüklerinden pencereye kadar Pulse’un kendisi çalışıyor mu; ayrıntılar için geliştirici araçlarıyla.',
       },
       {
         title: 'Görünüm Kontrolü',
-        description: 'Sistem / Açık / Koyu temalar, accent renkleri, kompakt mod ve hareket hızı.',
+        description:
+          'Windows ile aynı, açık ya da koyu tema; kendi renginiz, yazı boyutu, daha sık satırlar ve daha sakin hareketler.',
       },
       {
         title: 'Salt Okunur',
@@ -473,17 +514,11 @@ const tr: Dict = {
     ],
     withTitle: 'Pulse ile',
     withItems: [
-      'Düz dilde timeline + canlı sağlık',
+      'Sade dilde zaman çizelgesi + canlı sağlık',
       'Yerleşik yerel AI Assistant (Ollama / LM Studio)',
       'Tek alanda envanter, raporlar ve tepsi izleme',
       'Yalnızca gözlem — hiçbir şey PC’den çıkmaz',
     ],
-  },
-  screens: {
-    eyebrow: 'Arayüz',
-    title: 'Gerçek Pulse uygulaması',
-    description:
-      'Timeline, Çökmeler, Sağlık, Asistan, Envanter ve Raporlar — Pulse 1.6, örnek verilerle.',
   },
   download: {
     eyebrow: 'İndir',
@@ -515,7 +550,7 @@ const tr: Dict = {
       },
       {
         q: 'Hesap gerektiriyor mu?',
-        a: 'Hesap yok, oturum açma yok. Servisi kurun, uygulamayı açın, Timeline veya Sistem Sağlığı’na bakın.',
+        a: 'Hesap yok, oturum açma yok. Servisi kurun, uygulamayı açın, Zaman çizelgesi’ne veya Sistem sağlığı’na bakın.',
       },
       {
         q: 'Açık kaynak mı?',
@@ -523,7 +558,7 @@ const tr: Dict = {
       },
       {
         q: 'Windows 10’u destekliyor mu?',
-        a: 'Evet. Pulse, koyu öncelikli Midnight arayüzüyle Windows 10/11’i hedefler.',
+        a: 'Evet. Pulse, Windows 10 ve 11’de açık ve koyu temayla çalışır.',
       },
       {
         q: 'Bu bir temizleyici veya antivirüs mü?',
@@ -557,13 +592,38 @@ const tr: Dict = {
     read: 'Makaleyi oku',
   },
   whatsNew: {
-    eyebrow: '1.6’da yeni',
-    title: 'Pulse 1.6 neyin neden çöktüğünü gösteriyor.',
+    eyebrow: '1.7’de yeni',
+    title: 'Sorun çıktığında bilgisayarınız ne yapıyordu, görün.',
     description:
-      'Mavi ekranlar, uygulama çökmeleri ve ani yeniden başlatmalar için bir Crashes sayfası; nedenine göre gruplanmış ve sade bir dille açıklanmış.',
+      'Bir çökme seçin; Pulse o anda bilgisayarın ne kadar yoğun olduğunu ve onu en çok hangi uygulamaların kullandığını gösterir.',
+    screenAlt:
+      'Pulse 1.7’nin zaman çizelgesi: Discord çöktü, o sırada ekran kartını en çok blender kullanıyordu',
     items: [
       {
-        title: 'Crashes sayfası',
+        title: 'Olaylar grafiğiyle birlikte',
+        description:
+          'Zaman çizelgesi işlemci, bellek, disk, ağ ve ekran kartını olayların yanında gösterir.',
+      },
+      {
+        title: 'Son 24 saat',
+        description:
+          'Zaman çubuğunda bir ana tıklayın, bilgisayarın o andaki hâlini görün; Sistem sağlığı’nda da.',
+      },
+      {
+        title: 'Yedi günlük geçmiş',
+        description:
+          'Her güne bir satır. Yalnızca bu bilgisayara kaydedilir; pencere başlıkları, dosyalar ve web siteleri kaydedilmez.',
+      },
+      {
+        title: 'Pulse artık Türkçe',
+        description:
+          'Windows ile aynı, English ya da Türkçe. Ayarlar’dan değiştirin, hemen uygulanır.',
+      },
+    ],
+    previousTitle: '1.6’da yeni',
+    previousItems: [
+      {
+        title: 'Çökmeler sayfası',
         description:
           'Son 7, 30 ya da 90 günün mavi ekranları, uygulama çökmeleri, donmaları ve ani yeniden başlatmaları; nedenine göre gruplanmış.',
       },
@@ -573,7 +633,7 @@ const tr: Dict = {
           'Uygulamanın hangi dosyada çöktüğü ve o dosyanın uygulamaya mı, Windows’a mı yoksa bir sürücüye mi ait olduğu.',
       },
       {
-        title: 'Timeline’da adıyla',
+        title: 'Zaman çizelgesinde adıyla',
         description:
           '“Application Crashed” yerine “Discord Crashed”; hata ve dosyayla birlikte.',
       },
@@ -583,10 +643,8 @@ const tr: Dict = {
           'PDF, HTML, CSV ya da JSON olarak dışa aktarın veya yerel Asistan’a neyin çöktüğünü sorun.',
       },
     ],
-    previousTitle: '1.5’te yeni',
-    videoLabel: 'Pulse 1.6 tanıtım videosu',
-    captionsLabel: 'Türkçe',
-    previousItems: [
+    earlierTitle: '1.5’te yeni',
+    earlierItems: [
       {
         title: 'Tüm GPU’lar',
         description:
@@ -600,7 +658,7 @@ const tr: Dict = {
       {
         title: 'Beklenen olayları gizleyin',
         description:
-          'Bildiğiniz bir olay türünü Timeline’dan kaldırın. Raporlar yine her olayı içerir.',
+          'Bildiğiniz bir olay türünü zaman çizelgesinden kaldırın. Raporlar yine her olayı içerir.',
       },
       {
         title: 'Daha sakin bildirimler',
@@ -608,39 +666,6 @@ const tr: Dict = {
           'Gizlediğiniz türden kritik bir olay artık masaüstünde bildirim göstermez.',
       },
     ],
-    earlierTitle: '1.4’te yeni',
-    earlierItems: [
-      {
-        title: 'Mavi ekranlar açıklanıyor',
-        description:
-          'Stop kodu, genellikle neden kaynaklandığı ve neye bakmanız gerektiği — yalnızca “Kernel-Power 41” değil.',
-      },
-      {
-        title: 'Elektrik mi, donanım mı?',
-        description:
-          'Mavi ekranı, zorla kapatmayı, elektrik kesintisini ve WHEA donanım hatalarını birbirinden ayırır.',
-      },
-      {
-        title: 'Başka PC’lerin günlükleri',
-        description:
-          'Yardım ettiğiniz bilgisayardan alınan .evtx dosyasını açın, aynı şekilde okuyun.',
-      },
-      {
-        title: 'Paylaşılabilir raporlar',
-        description:
-          'Kullanıcı ve bilgisayar adları, IP’ler ve seri numaraları dışa aktarmalarda varsayılan olarak gizlenir.',
-      },
-    ],
-  },
-  intro: {
-    title: 'Pulse tanıtımı',
-    subtitle: 'İsteğe bağlı — istediğiniz an kapatıp siteye bakabilirsiniz',
-    hint: 'İzlemek isterseniz izleyin, istemezseniz siteye geçin.',
-    skip: 'Siteye geç',
-    close: 'Videoyu kapat',
-    mute: 'Sesi kapat',
-    unmute: 'Sesi aç',
-    unsupported: 'Tarayıcınız bu videoyu desteklemiyor.',
   },
   productHunt: {
     live: 'Yayında',

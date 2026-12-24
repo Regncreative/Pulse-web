@@ -137,13 +137,9 @@
   }
 }
 
-/* Product demos use the app's own Midnight typography (Geist / Geist Mono). */
-.midnight-shell {
+/* The Assistant demo uses the app's own typeface (Geist). */
+.pulse-app {
   font-family: var(--font-geist), 'Segoe UI', sans-serif;
-}
-
-.midnight-shell .font-mono-pulse {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 /* Scoped dark theme for /privacy — keeps the marketing site light. */

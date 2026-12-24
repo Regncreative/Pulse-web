@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     modifiedTime: PRIVACY_META.lastUpdatedIso,
     images: [
       {
-        url: '/brand/logo-512.png',
+        url: '/brand/share-512.png',
         width: 512,
         height: 512,
         alt: 'Pulse Diagnostics',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `${PRIVACY_META.title} · ${SITE.name}`,
     description,
-    images: ['/brand/logo-512.png'],
+    images: ['/brand/share-512.png'],
   },
   robots: {
     index: true,

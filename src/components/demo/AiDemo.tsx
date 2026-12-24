@@ -1,359 +1,340 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Bot, ChevronDown, Send, ShieldCheck, Sparkles } from 'lucide-react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ChevronDown, ChevronRight, Lock, Send } from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/cn'
-import { PageHeader, PulseAppShell } from './PulseAppShell'
-import { DemoFrame, MIDNIGHT, ScaleToFit } from './shared'
+import { PulseAppShell } from './PulseAppShell'
+import { DemoFrame, PULSE_COLORS, ScaleToFit } from './shared'
+
+type Words = { text: string; bold?: boolean }
+
+/** One app of a crash list; `marks` are its crashes, in percent of the month. */
+type Lane = { name: string; marks: number[]; color: string }
 
 type Scene = {
   question: string
-  bullets: string[]
-  summary: string
-  provider: string
-  model: string
+  answer: Words[][]
+  /** What Pulse read, as the app words it. */
+  read: { sentence: string; lanes?: Lane[]; rows?: [string, string][]; page: string }
+  next: string[]
 }
 
+// The same sample PC as in public/screens.
 const SCENES: Scene[] = [
   {
-    question: 'Are there any critical issues?',
-    provider: 'LM Studio',
-    model: 'google/gemma-4-12b-qat',
-    bullets: [
-      'GPU Usage: High at 84.7% — primarily llama-server.exe.',
-      'Memory: 75.6% used (25.7 GB of 34 GB).',
-      'CPU: Relatively low at 16.5%.',
-      'Pulse Service: Healthy and running normally.',
+    question: 'What crashed on this PC this month?',
+    answer: [
+      [
+        { text: 'Discord crashed 5 times', bold: true },
+        {
+          text: ', each time in the same file of the NVIDIA graphics driver. The last one was 42 minutes ago.',
+        },
+      ],
+      [
+        { text: 'There was also ' },
+        { text: 'one blue screen', bold: true },
+        { text: ' 4 days ago, because a driver or device took too long to respond.' },
+      ],
+      [
+        {
+          text: 'Start with the graphics driver: update or reinstall it from NVIDIA’s website.',
+        },
+      ],
     ],
-    summary:
-      'No critical errors. The PC is busy with local AI work, otherwise within normal parameters.',
-  },
-  {
-    question: 'Why did my PC restart earlier?',
-    provider: 'Ollama',
-    model: 'llama3.2:latest',
-    bullets: [
-      'Timeline: Kernel-Power 41 about 1h ago — unclean restart.',
-      'No follow-up crash dumps in the last hour.',
-      'Health score recovered to 94 after reboot.',
-      'Uptime now 3h 8m — stable since boot.',
+    read: {
+      sentence: 'Crash history, 30 days, 12 crashes',
+      lanes: [
+        { name: 'Discord', marks: [30, 52, 69, 88, 98], color: PULSE_COLORS.err },
+        { name: 'Windows', marks: [85], color: PULSE_COLORS.err },
+        { name: 'Photoshop', marks: [55, 78], color: PULSE_COLORS.warn },
+        { name: 'The whole PC', marks: [23, 72], color: PULSE_COLORS.err },
+        { name: 'Windows Explorer', marks: [20, 66], color: PULSE_COLORS.err },
+      ],
+      page: 'Crashes',
+    },
+    next: [
+      'What can I do about the crashes of Discord?',
+      'Why is my PC slow?',
+      'What is using the most memory?',
     ],
-    summary:
-      'Unexpected shutdown earlier (Kernel-Power 41). System looks healthy now after the restart.',
   },
   {
     question: 'What is using the most memory?',
-    provider: 'LM Studio',
-    model: 'google/gemma-4-12b-qat',
-    bullets: [
-      'Top process: llama-server.exe · ~6.2 GB working set.',
-      'chrome.exe · ~1.8 GB across tabs.',
-      'PulseService.exe · ~180 MB · normal.',
-      'Available RAM: ~8.3 GB free.',
+    answer: [
+      [
+        { text: 'Google Chrome uses the most', bold: true },
+        { text: ', 2.55 GB. Visual Studio Code comes next.' },
+      ],
+      [
+        { text: 'In all, 13.5 GB of 32 GB is in use, so ' },
+        { text: 'more than half is free', bold: true },
+        { text: '. Memory is not what slows this PC down.' },
+      ],
     ],
-    summary:
-      'Local AI runtime leads memory use. Nothing looks like a leak — headroom remains for normal work.',
+    read: {
+      sentence: 'Memory at 09:45',
+      rows: [
+        ['Memory in use', '13.5 GB of 32 GB'],
+        ['Google Chrome', '2.55 GB'],
+        ['Visual Studio Code', '1.31 GB'],
+        ['Discord', '612 MB'],
+        ['Steam', '438 MB'],
+      ],
+      page: 'System Health',
+    },
+    next: [
+      'What is Google Chrome doing?',
+      'Why is my PC slow?',
+      'What crashed on this PC this month?',
+    ],
   },
   {
-    question: 'Is disk or thermal pressure a concern?',
-    provider: 'Ollama',
-    model: 'qwen2.5:14b',
-    bullets: [
-      'Disk C: 42% used · write ~5 MB/s · no SMART warnings.',
-      'CPU package temp: 58°C under light load.',
-      'GPU temp: 71°C while llama-server is active.',
-      'No thermal throttling events in Timeline.',
+    question: 'Is one of my drives running full?',
+    answer: [
+      [
+        { text: 'No.', bold: true },
+        { text: ' Drive C: has 519 GB left of 931 GB, and D: has about 0.8 TB left of 2 TB.' },
+      ],
+      [{ text: 'Both are nearly idle right now.' }],
     ],
-    summary:
-      'Storage and thermals look fine. GPU warmth matches local inference — not an overheating alert.',
+    read: {
+      sentence: 'Drives at 09:45',
+      rows: [
+        ['C: Windows', '412 GB of 931 GB'],
+        ['D: Games', '1.2 TB of 2 TB'],
+        ['Drives read', '3.1 MB/s'],
+        ['Drives write', '1.8 MB/s'],
+      ],
+      page: 'System Health',
+    },
+    next: [
+      'What is using the most memory?',
+      'Why is my PC slow?',
+      'What crashed on this PC this month?',
+    ],
   },
 ]
 
+const HOLD_MS = 6000
+const KEY_MS = 32
+const THINK_MS = 700
+const READ_MS = 600
+const LETTERS_AT_ONCE = 3
+const STREAM_MS = 24
+
+const lettersOf = (scene: Scene) =>
+  scene.answer.flat().reduce((sum, words) => sum + words.text.length, 0)
+
+type View = {
+  scene: number
+  /** The next question, as far as it is typed. */
+  typed: string
+  hasRead: boolean
+  letters: number
+}
+
+const FIRST_VIEW: View = { scene: 0, typed: '', hasRead: true, letters: lettersOf(SCENES[0]) }
+
+/** The Assistant page of Pulse, asking one question after another. */
 export function AiDemo() {
   const reduceMotion = useReducedMotion()
-  const [sceneIndex, setSceneIndex] = useState(0)
-  const [phase, setPhase] = useState(0)
-  const [bulletCount, setBulletCount] = useState(0)
-  const [typedSummary, setTypedSummary] = useState('')
-  const [inputTyped, setInputTyped] = useState('')
-
-  const scene = SCENES[sceneIndex]
+  const [view, setView] = useState(FIRST_VIEW)
 
   useEffect(() => {
-    if (reduceMotion) {
-      setPhase(4)
-      setBulletCount(scene.bullets.length)
-      setTypedSummary(scene.summary)
-      setInputTyped(scene.question)
-      return
+    if (reduceMotion) return
+
+    let timer = 0
+    let stopped = false
+    const wait = (ms: number) =>
+      new Promise<void>((resolve) => {
+        timer = window.setTimeout(resolve, ms)
+      })
+
+    async function play() {
+      for (let index = 1; ; index++) {
+        const scene = index % SCENES.length
+        const { question } = SCENES[scene]
+        await wait(HOLD_MS)
+        for (let letter = 1; letter <= question.length; letter++) {
+          if (stopped) return
+          setView((current) => ({ ...current, typed: question.slice(0, letter) }))
+          await wait(KEY_MS)
+        }
+        await wait(THINK_MS)
+        if (stopped) return
+        setView({ scene, typed: '', hasRead: false, letters: 0 })
+        await wait(THINK_MS)
+        if (stopped) return
+        setView((current) => ({ ...current, hasRead: true }))
+        await wait(READ_MS)
+        const total = lettersOf(SCENES[scene])
+        for (let letters = 0; letters < total; letters += LETTERS_AT_ONCE) {
+          if (stopped) return
+          setView((current) => ({ ...current, letters: letters + LETTERS_AT_ONCE }))
+          await wait(STREAM_MS)
+        }
+      }
     }
 
-    setPhase(0)
-    setBulletCount(0)
-    setTypedSummary('')
-    setInputTyped('')
+    void play()
+    return () => {
+      stopped = true
+      window.clearTimeout(timer)
+    }
+  }, [reduceMotion])
 
-    const timers: number[] = []
-    let t = 200
-    const current = SCENES[sceneIndex]
-
-    // Type question into input
-    timers.push(window.setTimeout(() => setPhase(1), t))
-    t += 80
-    current.question.split('').forEach((_, i) => {
-      timers.push(
-        window.setTimeout(
-          () => {
-            setInputTyped(current.question.slice(0, i + 1))
-          },
-          t + i * 22,
-        ),
-      )
-    })
-    t += current.question.length * 22 + 350
-
-    // Send → show user bubble
-    timers.push(
-      window.setTimeout(() => {
-        setPhase(2)
-        setInputTyped('')
-      }, t),
-    )
-    t += 550
-
-    // Stream bullets
-    timers.push(window.setTimeout(() => setPhase(3), t))
-    current.bullets.forEach((_, i) => {
-      timers.push(
-        window.setTimeout(
-          () => {
-            setBulletCount(i + 1)
-          },
-          t + 280 + i * 520,
-        ),
-      )
-    })
-    t += 280 + current.bullets.length * 520 + 200
-
-    // Summary + analyzed
-    timers.push(window.setTimeout(() => setPhase(4), t))
-    t += 1800 + current.summary.length * 12
-
-    timers.push(
-      window.setTimeout(() => {
-        setSceneIndex((prev) => (prev + 1) % SCENES.length)
-      }, t),
-    )
-
-    return () => timers.forEach(clearTimeout)
-  }, [sceneIndex, reduceMotion, scene.bullets.length, scene.question, scene.summary])
-
-  useEffect(() => {
-    if (phase < 4 || reduceMotion) return
-
-    setTypedSummary('')
-    let i = 0
-    const id = window.setInterval(() => {
-      i += 1
-      setTypedSummary(scene.summary.slice(0, i))
-      if (i >= scene.summary.length) window.clearInterval(id)
-    }, 12)
-
-    return () => window.clearInterval(id)
-  }, [phase, scene.summary, sceneIndex, reduceMotion])
+  const scene = SCENES[view.scene]
+  const isDone = view.letters >= lettersOf(scene)
 
   return (
     <DemoFrame>
-      <ScaleToFit width={960} height={560}>
-        <div className="h-[560px] w-[960px]">
-          <PulseAppShell active="assistant" className="h-full">
-            <div className="flex h-full flex-col overflow-hidden pt-3 pr-3">
-              <PageHeader title="Assistant" />
-
-              <div className="mb-2 flex items-center gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-white/[0.08] bg-[#111114] text-white/80">
-                  <Bot className="size-4" aria-hidden />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[12px] font-semibold text-white/90">
-                    Local AI diagnostics chat
+      <div role="img" aria-label="The Assistant page of Pulse, with sample data">
+        <ScaleToFit width={1120} height={640}>
+          <PulseAppShell active="Assistant" className="h-[640px] w-[1120px]">
+            <div className="flex h-full flex-col">
+              <header className="flex items-start justify-between px-6 pt-2 pb-5">
+                <div>
+                  <p className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">
+                    {scene.question}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-white/65">
-                    <span className="live-dot size-1.5 rounded-full bg-[#34D399]" aria-hidden />
-                    Local AI connected
+                  <p className="mt-1.5 text-[12px] text-white/55">
+                    {isDone ? 'Answered on this PC at 09:45.' : 'Thinking…'}
                   </p>
                 </div>
-              </div>
-              <p className="mb-2 flex items-center gap-1.5 text-[11px] text-white/65">
-                <ShieldCheck className="size-3.5 shrink-0 text-[#34D399]" aria-hidden />
-                Local AI · Your diagnostic data stays on this PC
-              </p>
-              <div className="mb-1.5 flex items-center justify-between">
-                <p className="font-mono-pulse text-[10px] text-white/55">
-                  {scene.provider} · {scene.model}
-                </p>
-                <span className="text-[11px] font-semibold" style={{ color: MIDNIGHT.lime }}>
-                  Clear chat
-                </span>
-              </div>
-              <div className="mb-3 grid grid-cols-2 gap-2.5">
-                <SelectRow label="Provider" value={scene.provider} />
-                <SelectRow label="Model" value={scene.model} />
+                <Pill>New conversation</Pill>
+              </header>
+
+              <div className="flex min-h-0 flex-1 border-y border-white/[0.08]">
+                <div className="flex flex-1 flex-col px-6 pt-6 pb-4">
+                  <Answer scene={scene} letters={view.letters} />
+                  <div className={cn('mt-auto transition-opacity', !isDone && 'opacity-0')}>
+                    <p className="pb-2.5 text-[12px] text-white/55">Ask next</p>
+                    {scene.next.map((question) => (
+                      <p
+                        key={question}
+                        className="flex items-center justify-between border-t border-white/[0.08] py-2.5 text-[12.5px] text-white/65"
+                      >
+                        {question}
+                        <ChevronRight className="size-3.5" />
+                      </p>
+                    ))}
+                  </div>
+                </div>
+
+                <aside className="w-[380px] shrink-0 border-l border-white/[0.08] px-6 pt-6">
+                  <p className="text-[13.5px] font-semibold">What it read for this</p>
+                  {view.hasRead ? (
+                    <Read read={scene.read} />
+                  ) : (
+                    <p className="mt-1 text-[12px] text-white/55">Nothing yet.</p>
+                  )}
+                </aside>
               </div>
 
-              <div className="relative min-h-0 flex-1 overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={sceneIndex}
-                    initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                    transition={{ duration: 0.3 }}
-                    className="flex h-full flex-col gap-3 overflow-hidden"
+              <footer
+                className="flex h-[76px] shrink-0 items-center gap-6 px-6"
+                style={{ background: PULSE_COLORS.bar }}
+              >
+                <div className="flex h-11 flex-1 items-center justify-between rounded-[9px] border border-white/[0.12] bg-[#08080A] pr-1.5 pl-4 text-[13px]">
+                  <span className={view.typed ? 'text-white' : 'text-white/50'}>
+                    {view.typed || 'Ask about this PC'}
+                  </span>
+                  <span
+                    className={cn(
+                      'flex size-8 items-center justify-center rounded-[7px]',
+                      view.typed ? 'text-[#08080A]' : 'bg-[#1E1E23] text-white/55',
+                    )}
+                    style={view.typed ? { background: PULSE_COLORS.lime } : undefined}
                   >
-                    {phase < 2 ? (
-                      <div className="flex flex-1 flex-col items-center justify-center text-center">
-                        <span className="mb-3 flex size-11 items-center justify-center rounded-[12px] bg-[#C8F04A]/15">
-                          <Sparkles
-                            className="size-5"
-                            style={{ color: MIDNIGHT.lime }}
-                            aria-hidden
-                          />
-                        </span>
-                        <p className="text-[20px] font-semibold tracking-[-0.02em]">
-                          Ask about this Windows PC
-                        </p>
-                        <p className="mt-1 text-[12px] text-white/60">
-                          Pulse Assistant can inspect read-only diagnostics through your local
-                          model.
-                        </p>
-                        <div className="mt-4 flex flex-wrap justify-center gap-2">
-                          {SCENES.map((item) => (
-                            <span
-                              key={item.question}
-                              className={cn(
-                                'rounded-full border px-3 py-1.5 text-[11px] font-medium',
-                                item.question === scene.question
-                                  ? 'border-[#C8F04A]/50 text-white'
-                                  : 'border-white/[0.12] text-white/80',
-                              )}
-                            >
-                              {item.question}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    ) : null}
-
-                    {phase >= 2 ? (
-                      <motion.div
-                        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="ml-auto max-w-[78%] rounded-[18px] rounded-br-[6px] bg-[#F4F4F5] px-4 py-2.5 text-[13px] leading-relaxed font-medium text-[#08080A]"
-                      >
-                        {scene.question}
-                      </motion.div>
-                    ) : null}
-
-                    {phase >= 3 ? (
-                      <motion.div
-                        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="max-w-[88%] rounded-[18px] rounded-bl-[6px] border border-white/[0.08] bg-[#111114] px-4 py-3"
-                      >
-                        <p className="text-[13px] leading-relaxed text-white/85">
-                          Based on current system health:
-                        </p>
-                        <ul className="mt-2 space-y-1.5">
-                          {scene.bullets.slice(0, bulletCount).map((bullet) => (
-                            <motion.li
-                              key={bullet}
-                              initial={reduceMotion ? false : { opacity: 0, x: -6 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              className="flex gap-2 text-[12px] leading-relaxed text-white/75"
-                            >
-                              <span
-                                className="mt-1.5 size-1 shrink-0 rounded-full"
-                                style={{ background: MIDNIGHT.lime }}
-                              />
-                              <span>{bullet}</span>
-                            </motion.li>
-                          ))}
-                        </ul>
-
-                        {phase >= 4 ? (
-                          <>
-                            <p className="mt-3 text-[13px] leading-relaxed text-white/90">
-                              <span className="font-semibold text-white">Summary: </span>
-                              {typedSummary}
-                              {!reduceMotion && typedSummary.length < scene.summary.length ? (
-                                <span
-                                  className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse"
-                                  style={{ background: MIDNIGHT.lime }}
-                                />
-                              ) : null}
-                            </p>
-                            <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-white/45">
-                              Analyzed
-                              <ChevronDown className="size-3" aria-hidden />
-                            </span>
-                          </>
-                        ) : bulletCount < scene.bullets.length ? (
-                          <p className="mt-2 text-[11px] text-white/45">
-                            Reading local diagnostics…
-                          </p>
-                        ) : null}
-                      </motion.div>
-                    ) : null}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              <div className="mt-3 -ml-3 flex items-center gap-2.5 border-t border-white/[0.08] pt-3 pl-3">
-                <p
-                  className={cn(
-                    'min-w-0 flex-1 truncate rounded-full border border-white/[0.12] bg-[#111114] px-4 py-2 text-[12px]',
-                    inputTyped ? 'text-white/90' : 'text-white/45',
-                  )}
-                >
-                  {inputTyped || 'Ask about this PC…'}
-                  {phase === 1 && !reduceMotion ? (
-                    <span
-                      className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse align-middle"
-                      style={{ background: MIDNIGHT.lime }}
-                    />
-                  ) : null}
-                </p>
-                <span
-                  className={cn(
-                    'flex size-9 shrink-0 items-center justify-center rounded-[12px] text-[#08080A] transition-opacity',
-                    phase === 1 && inputTyped.length === scene.question.length
-                      ? 'opacity-100'
-                      : 'opacity-45',
-                  )}
-                  style={{ background: MIDNIGHT.lime }}
-                  aria-hidden
-                >
-                  <Send className="size-4" />
-                </span>
-              </div>
+                    <Send className="size-3.5" />
+                  </span>
+                </div>
+                <div className="w-[200px]">
+                  <p className="flex items-center gap-1.5 text-[12.5px] font-semibold">
+                    Ollama, qwen3:8b
+                    <ChevronDown className="size-3.5" />
+                  </p>
+                  <p className="mt-1 flex items-center gap-1.5 text-[11px] text-white/55">
+                    <Lock className="size-3" />
+                    Runs on this PC, sends nothing
+                  </p>
+                </div>
+              </footer>
             </div>
           </PulseAppShell>
-        </div>
-      </ScaleToFit>
+        </ScaleToFit>
+      </div>
     </DemoFrame>
   )
 }
 
-function SelectRow({ label, value }: { label: string; value: string }) {
+/** The first `letters` letters of the answer. */
+function Answer({ scene, letters }: { scene: Scene; letters: number }) {
+  const words = scene.answer.flat()
+  const startOf = (part: Words) =>
+    words.slice(0, words.indexOf(part)).reduce((sum, before) => sum + before.text.length, 0)
+
   return (
-    <div>
-      <p className="mb-1 text-[10px] text-white/60">{label}</p>
-      <div className="flex items-center justify-between gap-2 rounded-full border border-white/[0.1] bg-[#111114] px-3.5 py-1.5">
-        <p className="truncate text-[12px] font-semibold text-white/90">{value}</p>
-        <ChevronDown className="size-3.5 shrink-0 text-white/60" aria-hidden />
-      </div>
+    <div className="space-y-3.5 text-[15px] leading-[1.6] tracking-[-0.01em]">
+      {scene.answer.map((paragraph) => (
+        <p key={paragraph[0].text}>
+          {paragraph.map((part) => {
+            const shown = part.text.slice(0, Math.max(0, letters - startOf(part)))
+            return (
+              <span key={part.text} className={part.bold ? 'font-semibold' : undefined}>
+                {shown}
+              </span>
+            )
+          })}
+        </p>
+      ))}
     </div>
+  )
+}
+
+function Read({ read }: { read: Scene['read'] }) {
+  return (
+    <>
+      <p className="mt-1 mb-4 text-[12px] text-white/55">{read.sentence}</p>
+      {read.lanes?.map((lane) => (
+        <div key={lane.name} className="flex h-[31px] items-center text-[12px]">
+          <span className="w-[112px]">{lane.name}</span>
+          <span className="relative h-full flex-1 border-b border-white/[0.08]">
+            {lane.marks.map((mark) => (
+              <span
+                key={mark}
+                className="absolute top-2 h-[15px] w-[6px] rounded-[2px]"
+                style={{ left: `${mark}%`, background: lane.color }}
+              />
+            ))}
+          </span>
+          <span className="w-8 text-right font-semibold">{lane.marks.length}</span>
+        </div>
+      ))}
+      {read.rows?.map(([name, value]) => (
+        <p
+          key={name}
+          className="flex h-[31px] items-center justify-between border-b border-white/[0.08] text-[12px]"
+        >
+          <span className="text-white/65">{name}</span>
+          <span className="font-semibold">{value}</span>
+        </p>
+      ))}
+      <div className="mt-4">
+        <Pill>Open in {read.page}</Pill>
+      </div>
+      <p className="mt-5 border-t border-white/[0.08] pt-4 text-[11px] leading-normal text-white/45">
+        A local AI can be wrong. This is what Pulse read for it, so you can check the answer.
+      </p>
+    </>
+  )
+}
+
+function Pill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-block rounded-[8px] border border-white/[0.1] bg-[#17171B] px-3.5 py-2 text-[11.5px] font-semibold">
+      {children}
+    </span>
   )
 }

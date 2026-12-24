@@ -1,39 +1,28 @@
 'use client'
 
 import { useState } from 'react'
+import { AppScreen, type AppPage } from '@/components/ui/AppScreen'
 import { Section } from '@/components/ui/Section'
-import { TimelineDemo } from '@/components/demo/TimelineDemo'
-import { HealthDemo } from '@/components/demo/HealthDemo'
-import { InventoryDemo } from '@/components/demo/InventoryDemo'
-import { ReportsDemo } from '@/components/demo/ReportsDemo'
-import { DiagnosticsDemo } from '@/components/demo/DiagnosticsDemo'
-import { SettingsDemo } from '@/components/demo/SettingsDemo'
 import { useLang } from '@/lib/i18n'
 import { cn } from '@/lib/cn'
 
-const TABS = [
-  { id: 'timeline', Demo: TimelineDemo },
-  { id: 'health', Demo: HealthDemo },
-  { id: 'inventory', Demo: InventoryDemo },
-  { id: 'reports', Demo: ReportsDemo },
-  { id: 'diagnostics', Demo: DiagnosticsDemo },
-  { id: 'settings', Demo: SettingsDemo },
-] as const
+/** In the order of the app. The Timeline stands above, in What's new. */
+const PAGES: AppPage[] = [
+  'timeline',
+  'crashes',
+  'health',
+  'history',
+  'inventory',
+  'reports',
+  'diagnostics',
+  'assistant',
+  'settings',
+]
 
 export function ProductDemo() {
   const { t } = useLang()
-  const [active, setActive] = useState<(typeof TABS)[number]['id']>('timeline')
-
-  const labels: Record<(typeof TABS)[number]['id'], { title: string; desc: string }> = {
-    timeline: { title: t.productDemo.timelineTitle, desc: t.productDemo.timelineDesc },
-    health: { title: t.productDemo.healthTitle, desc: t.productDemo.healthDesc },
-    inventory: { title: t.productDemo.inventoryTitle, desc: t.productDemo.inventoryDesc },
-    reports: { title: t.productDemo.reportsTitle, desc: t.productDemo.reportsDesc },
-    diagnostics: { title: t.productDemo.diagnosticsTitle, desc: t.productDemo.diagnosticsDesc },
-    settings: { title: t.productDemo.settingsTitle, desc: t.productDemo.settingsDesc },
-  }
-
-  const ActiveDemo = TABS.find((tab) => tab.id === active)!.Demo
+  const [active, setActive] = useState<AppPage>('health')
+  const { title, description } = t.productDemo.pages[active]
 
   return (
     <Section
@@ -43,26 +32,29 @@ export function ProductDemo() {
       description={t.productDemo.description}
     >
       <div className="mb-6 flex flex-wrap justify-center gap-2">
-        {TABS.map((tab) => (
+        {PAGES.map((page) => (
           <button
-            key={tab.id}
+            key={page}
             type="button"
-            onClick={() => setActive(tab.id)}
+            aria-pressed={active === page}
+            onClick={() => setActive(page)}
             className={cn(
               'rounded-full px-4 py-2 text-sm font-medium transition-colors',
-              active === tab.id
+              active === page
                 ? 'bg-[var(--accent)] text-white shadow-[var(--accent-glow)]'
                 : 'border border-[var(--line)] bg-[var(--surface)] text-[var(--fg-dim)] hover:text-[var(--fg)]',
             )}
           >
-            {labels[tab.id].title}
+            {t.productDemo.pages[page].title}
           </button>
         ))}
       </div>
 
-      <p className="mb-5 text-center text-sm text-[var(--fg-dim)]">{labels[active].desc}</p>
+      <p className="mx-auto mb-6 max-w-2xl text-center text-sm text-pretty text-[var(--fg-dim)]">
+        {description}
+      </p>
 
-      <ActiveDemo />
+      <AppScreen page={active} alt={`Pulse, ${title}`} />
     </Section>
   )
 }

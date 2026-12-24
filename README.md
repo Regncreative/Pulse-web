@@ -30,4 +30,4 @@ npm start
 ## Notes
 
 - Release download buttons use GitHub Releases when an installer asset is published; until then CTAs point to the GitHub repo.
-- Branding assets live in `public/brand/` (Pulse Telemetry Peak mark).
+- The logo comes from the Pulse repo: `tools/branding/pulse_logo.py` has its shape and colors, `docs/branding/BRANDING.md` its rules. `PulseLogo.tsx` draws the same shape; the files in `public/brand/`, the favicons and `apple-touch-icon.png` are pictures of it.
