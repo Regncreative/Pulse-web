@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: [
       {
-        url: '/brand/logo-512.png',
+        url: '/brand/share-512.png',
         width: 512,
         height: 512,
         alt: `${SITE.name} — see what Windows is really doing`,
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
-    images: ['/brand/logo-512.png'],
+    images: ['/brand/share-512.png'],
   },
   icons: {
     icon: [

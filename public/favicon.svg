@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Pulse">
-  <rect width="32" height="32" rx="7" fill="#C8F04A"/>
-  <g transform="translate(6.08 6.08) scale(0.62)" fill="none" stroke="#08080A"
-     stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 23 L10 23 L14.5 7 L19 23 L28 23"/>
-    <circle cx="14.5" cy="7" r="2.25" fill="#08080A" stroke="none"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Pulse">
+  <rect x="6" y="0" width="4" height="4" rx="1" fill="#C8F04A"/>
+  <rect x="6" y="6" width="4" height="4" rx="1" fill="#C8F04A"/>
+  <rect x="12" y="6" width="4" height="4" rx="1" fill="#8CCB2B"/>
+  <rect x="0" y="12" width="4" height="4" rx="1" fill="#8CCB2B"/>
+  <rect x="6" y="12" width="4" height="4" rx="1" fill="#C8F04A"/>
+  <rect x="12" y="12" width="4" height="4" rx="1" fill="#3F6B1C"/>
 </svg>

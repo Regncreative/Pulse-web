@@ -35,7 +35,7 @@ export function PulseAppShell({
       style={{ background: PULSE_COLORS.canvas }}
     >
       <div className="flex h-12 shrink-0 items-center gap-1 px-4">
-        <PulseLogo size={26} className="mr-2.5 rounded-[7px]" />
+        <PulseLogo className="mr-2.5" />
         {PAGES.map((page) => (
           <span
             key={page}

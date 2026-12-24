@@ -46,11 +46,8 @@ export function Hero({ version }: HeroProps) {
             <ArrowRight className="size-3.5 text-white/60" aria-hidden />
           </a>
 
-          <div className="mb-7 flex items-center justify-center gap-3">
-            <PulseLogo
-              size={52}
-              className="rounded-[14px] shadow-[var(--shadow-md)] ring-1 ring-[var(--line)]"
-            />
+          <div className="mb-7 flex items-center justify-center gap-4">
+            <PulseLogo size={56} />
             <div className="text-left">
               <p className="font-mono-pulse text-[11px] tracking-[0.18em] text-[var(--accent)] uppercase">
                 Regn Creative
