@@ -4,30 +4,14 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/cn'
 
-/** Midnight palette from the Pulse 1.2 Windows app (ADR-012). */
-export const MIDNIGHT = {
+/** Colors of the Pulse app in its dark theme. */
+export const PULSE_COLORS = {
   canvas: '#08080A',
-  surface: '#111114',
-  elevated: '#17171B',
-  hover: '#1E1E23',
+  bar: '#111114',
   lime: '#C8F04A',
-  ok: '#34D399',
   warn: '#FFB224',
   err: '#FF6B6B',
-  info: '#6BA4FF',
-  /** System Health utilization bands: 0–49, 50–69, 70–89, 90–100 %. */
-  low: '#34D399',
-  medium: '#FACC15',
-  high: '#FB923C',
-  critical: '#FF6B6B',
 } as const
-
-export function utilizationColor(percent: number): string {
-  if (percent >= 90) return MIDNIGHT.critical
-  if (percent >= 70) return MIDNIGHT.high
-  if (percent >= 50) return MIDNIGHT.medium
-  return MIDNIGHT.low
-}
 
 export function ScaleToFit({
   width,
