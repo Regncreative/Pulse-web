@@ -262,7 +262,7 @@ const en = {
     description:
       'Pick a crash, and Pulse shows how busy the PC was at that moment and which apps used the most.',
     screenAlt:
-      'The Timeline of Pulse 1.7: Discord crashed at 09:03 while blender used most of the graphics card',
+      'The Timeline of Pulse 1.7: Discord crashed while blender used most of the graphics card',
     items: [
       {
         title: 'Events with their chart',
@@ -597,7 +597,7 @@ const tr: Dict = {
     description:
       'Bir çökme seçin; Pulse o anda bilgisayarın ne kadar yoğun olduğunu ve onu en çok hangi uygulamaların kullandığını gösterir.',
     screenAlt:
-      'Pulse 1.7’nin zaman çizelgesi: Discord 09:03’te çöktü, o sırada ekran kartını en çok blender kullanıyordu',
+      'Pulse 1.7’nin zaman çizelgesi: Discord çöktü, o sırada ekran kartını en çok blender kullanıyordu',
     items: [
       {
         title: 'Olaylar grafiğiyle birlikte',

@@ -1,4 +1,7 @@
+'use client'
+
 import Image from 'next/image'
+import { useLang } from '@/lib/i18n'
 import assistant from '../../../public/screens/assistant.png'
 import crashes from '../../../public/screens/crashes.png'
 import diagnostics from '../../../public/screens/diagnostics.png'
@@ -8,6 +11,15 @@ import inventory from '../../../public/screens/inventory.png'
 import reports from '../../../public/screens/reports.png'
 import settings from '../../../public/screens/settings.png'
 import timeline from '../../../public/screens/timeline.png'
+import assistantTr from '../../../public/screens/tr/assistant.png'
+import crashesTr from '../../../public/screens/tr/crashes.png'
+import diagnosticsTr from '../../../public/screens/tr/diagnostics.png'
+import healthTr from '../../../public/screens/tr/health.png'
+import historyTr from '../../../public/screens/tr/history.png'
+import inventoryTr from '../../../public/screens/tr/inventory.png'
+import reportsTr from '../../../public/screens/tr/reports.png'
+import settingsTr from '../../../public/screens/tr/settings.png'
+import timelineTr from '../../../public/screens/tr/timeline.png'
 
 // Rendered from the real app with sample data by the app repository
 // (apps/pulse_app/test/screenshots). Render them again for every release that
@@ -16,22 +28,23 @@ import timeline from '../../../public/screens/timeline.png'
 // Imported instead of named by their path: the address then changes with the
 // picture, so no cache shows the one of an older release.
 const SCREENS = {
-  timeline,
-  crashes,
-  health,
-  history,
-  inventory,
-  reports,
-  diagnostics,
-  assistant,
-  settings,
+  timeline: { en: timeline, tr: timelineTr },
+  crashes: { en: crashes, tr: crashesTr },
+  health: { en: health, tr: healthTr },
+  history: { en: history, tr: historyTr },
+  inventory: { en: inventory, tr: inventoryTr },
+  reports: { en: reports, tr: reportsTr },
+  diagnostics: { en: diagnostics, tr: diagnosticsTr },
+  assistant: { en: assistant, tr: assistantTr },
+  settings: { en: settings, tr: settingsTr },
 }
 
 export type AppPage = keyof typeof SCREENS
 
-/** A page of the Pulse app. A click opens it in full size. */
+/** A page of the Pulse app in the language of the visitor. A click opens it in full size. */
 export function AppScreen({ page, alt }: { page: AppPage; alt: string }) {
-  const screen = SCREENS[page]
+  const { lang } = useLang()
+  const screen = SCREENS[page][lang]
   return (
     <a
       href={screen.src}
