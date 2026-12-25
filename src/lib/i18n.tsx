@@ -769,7 +769,7 @@ const LangContext = createContext<LangContextValue>({
   t: en,
 })
 
-// The choice lives outside React, so that every page of a visit shares it. The
+// The language lives outside React, so that every page of a visit shares it. The
 // server does not know it and always renders English.
 let chosenLang: Lang | null = null
 const listeners = new Set<() => void>()
@@ -781,16 +781,27 @@ function subscribe(listener: () => void) {
   }
 }
 
-function savedLang(): Lang {
+function savedLang(): Lang | null {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'tr' ? 'tr' : 'en'
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    return saved === 'tr' || saved === 'en' ? saved : null
   } catch {
-    return 'en' // The browser blocks storage.
+    return null // The browser blocks storage.
   }
 }
 
+/** The first language of the browser that this site has, or English. */
+function browserLang(): Lang {
+  for (const tag of window.navigator.languages) {
+    const lang = tag.toLowerCase().split('-')[0]
+    if (lang === 'tr' || lang === 'en') return lang
+  }
+  return 'en'
+}
+
+/** What the visitor chose comes first, then the language of the browser. */
 function currentLang(): Lang {
-  chosenLang ??= savedLang()
+  chosenLang ??= savedLang() ?? browserLang()
   return chosenLang
 }
 
